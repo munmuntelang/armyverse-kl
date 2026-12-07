@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARMYVERSE – KL Concert Edition</title>
+<meta name="description" content="Fan-made companion for BTS WORLD TOUR ARIRANG in Kuala Lumpur, 12 and 13 December 2026.">
+<meta name="theme-color" content="#3b1470">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARMYVERSE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, warm friend who has done this trip before; premium fan-made travel companion.
+   IDEA: a boarding-pass-and-guidebook app for one weekend in KL.
+   PICTURE: the countdown ticket on Home; each tab opens on its most-needed card.
+   COLOUR and TYPE: deep violet, lavender, warm off-white, soft pink; Fraunces display + Outfit text.
+   LAYOUT: one column on phones, two on wide screens; fixed 5-tab bottom bar; rounded cards. */
+/* Colour tokens: plain values + media queries, so older Safari (no light-dark()) still gets every colour. */
+:root{--ld1:#faf7f2;--ld2:#ffffff;--ld3:#f3edfb;--ld4:#1f1430;--ld5:#655a77;--ld6:#e8e0ef;--ld7:#4b1d8f;--ld8:#ece2fb;--ld9:#b5285f;--ld10:#ffe3ef;--ld11:#1d7a4f;--ld12:#e3f5ec;--ld13:#9a5a00;--ld14:#fff1dc;--ld15:#2b56a8;--ld16:#e6eeff;--ld17:#5b5566;--ld18:#efedf2;--ld19:#f4efe6;--ld20:#fffdf8;--ld21:#ece5d8;--ld22:#151111;--ld23:#5f5750;--ld24:#ddd3c3;--ld25:#b3121f;--ld26:#e8e0d2;--ld27:#2b3a67;--ld28:#e3e7f3;--ld29:#fff;--ld30:#efe7fb;--ld31:#ffffff;--ld32:#d9f0dc;--ld33:#e4d7f6;--ld34:#cfb9f0;--ld35:#b597e9;--ld36:#f4eefc;--ld37:#fff;--ld38:#e3dccf;--ld39:#d2c7b4;--ld40:#bfb19a;--ld41:#f7f3ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ld1:#120a1f;--ld2:#1d1230;--ld3:#26183d;--ld4:#f3ecfb;--ld5:#b4a7c8;--ld6:#33234d;--ld7:#c9aefc;--ld8:#2a1b44;--ld9:#ff8cbb;--ld10:#3d1a33;--ld11:#6fd3a0;--ld12:#173527;--ld13:#f3bf6a;--ld14:#3a2a12;--ld15:#9cbcff;--ld16:#1a2645;--ld17:#b7b0c2;--ld18:#2a2533;--ld19:#0e0c0c;--ld20:#1a1616;--ld21:#241f1f;--ld22:#f3eee4;--ld23:#b8ada2;--ld24:#3a3131;--ld25:#ff5a5f;--ld26:#262020;--ld27:#93a6e0;--ld28:#1f2436;--ld29:#160b26;--ld30:#1d0f31;--ld31:#3a2a55;--ld32:#1f3a25;--ld33:#2f1d4d;--ld34:#41286a;--ld35:#563489;--ld36:#1b0f2e;--ld37:#2a1846;--ld38:#2a2424;--ld39:#3a3131;--ld40:#4a3f3f;--ld41:#141010}}
+:root[data-theme=dark]{--ld1:#120a1f;--ld2:#1d1230;--ld3:#26183d;--ld4:#f3ecfb;--ld5:#b4a7c8;--ld6:#33234d;--ld7:#c9aefc;--ld8:#2a1b44;--ld9:#ff8cbb;--ld10:#3d1a33;--ld11:#6fd3a0;--ld12:#173527;--ld13:#f3bf6a;--ld14:#3a2a12;--ld15:#9cbcff;--ld16:#1a2645;--ld17:#b7b0c2;--ld18:#2a2533;--ld19:#0e0c0c;--ld20:#1a1616;--ld21:#241f1f;--ld22:#f3eee4;--ld23:#b8ada2;--ld24:#3a3131;--ld25:#ff5a5f;--ld26:#262020;--ld27:#93a6e0;--ld28:#1f2436;--ld29:#160b26;--ld30:#1d0f31;--ld31:#3a2a55;--ld32:#1f3a25;--ld33:#2f1d4d;--ld34:#41286a;--ld35:#563489;--ld36:#1b0f2e;--ld37:#2a1846;--ld38:#2a2424;--ld39:#3a3131;--ld40:#4a3f3f;--ld41:#141010}
+:root{color-scheme:light dark;
+--bg:var(--ld1);--card:var(--ld2);--card2:var(--ld3);
+--ink:var(--ld4);--mute:var(--ld5);--lav2:#b79be6;--line:var(--ld6);
+--vio:var(--ld7);--vdeep:#2d0f57;--lav:var(--ld8);--pink:var(--ld9);--pinks:var(--ld10);
+--ok:var(--ld11);--okbg:var(--ld12);--warn:var(--ld13);--warnbg:var(--ld14);
+--info:var(--ld15);--infobg:var(--ld16);--grey:var(--ld17);--greybg:var(--ld18);
+--r:20px;--top:calc(56px + env(safe-area-inset-top));--tab:calc(68px + env(safe-area-inset-bottom))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=arirang]{--bg:var(--ld19);--card:var(--ld20);--card2:var(--ld21);--ink:var(--ld22);--mute:var(--ld23);--line:var(--ld24);--vio:var(--ld25);--vdeep:#151111;--lav:var(--ld26);--pink:var(--ld27);--pinks:var(--ld28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--top) + 60px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h2{font:600 clamp(25px,6.4vw,31px)/1.12 Fraunces,Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin-bottom:6px}
+h3{font-size:17.5px;font-weight:700;line-height:1.25}
+p{margin:0 0 10px}a{color:var(--vio);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select{min-height:46px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:8px 12px;width:100%}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 5px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small{font-size:13.5px;color:var(--mute);line-height:1.45}
+.lead{color:var(--mute);margin:0 0 16px;max-width:60ch;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn{transition:transform .12s,background-color .2s}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--vio);border-color:transparent;color:var(--ld29)}
+.btn .ic{width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;vertical-align:middle}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-off{background:var(--okbg);color:var(--ok)}.st-past{background:var(--warnbg);color:var(--warn)}
+.st-unv{background:var(--greybg);color:var(--grey)}.st-pend{background:var(--pinks);color:var(--pink)}
+.st-com{background:var(--infobg);color:var(--info)}.st-est{background:var(--lav);color:var(--vio)}
+.src{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+.src a{color:var(--mute)}
+ul.ul{margin:0;padding-left:20px}ul.ul li{margin:5px 0}
+.sec{padding:22px max(4.5vw,16px) 8px;max-width:1040px;margin:0 auto}
+.sec+.sec{margin-top:10px}
+.sec+.sec::before{content:"";display:block;height:2px;margin:0 0 24px;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 16px)}
+.hd{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4"/><path d="M9 13.5h.01M15 13.5h.01"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6.5L14 17v4M8 12l3-3.5 3 1 2 3 2.5.8"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 15v-3.5L7 6h10l2 5.5V15"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><path d="M7 19v1.5M17 19v1.5"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.2 3 7.2 7 9 4-1.8 7-4.8 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-seat" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 4v16"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+<symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4.5-3a3.5 3.5 0 0 1-7 0z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="M3 10v4h3.5l7 4V6l-7 4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 14.5h4"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V4H4v11.5h4.5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3.5l1.8 4.6-2.4 1.6a11 11 0 0 0 5.9 5.9l1.6-2.4 4.6 1.8v3.5a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:40;height:var(--top);padding:env(safe-area-inset-top) max(4.5vw,14px) 0;display:flex;align-items:center;gap:10px;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:600 19px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#5b2a9e,#2d0f57);display:grid;place-items:center;color:#fff;font:700 12px Outfit,sans-serif;font-style:normal}
+[data-mode=arirang] .brand i{background:linear-gradient(135deg,#c8102e,#151111)}
+.net{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--warnbg);color:var(--warn);white-space:nowrap}
+.net.ok{background:var(--okbg);color:var(--ok)}
+.mode{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 10px 5px 5px;font-size:13px;font-weight:600;min-height:40px}
+.mode .trk{width:36px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background .25s;flex:none}
+.mode .trk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s}
+.mode[aria-checked=true] .trk{background:#c8102e}.mode[aria-checked=true] .trk::after{transform:translateX(14px)}
+.sos{display:inline-flex;align-items:center;gap:5px;min-height:40px;border-radius:99px;border:0;background:#c62f3d;color:#fff;font-weight:700;font-size:13px;padding:0 12px}
+.sos .ic{width:17px;height:17px}
+.brand span{display:flex;flex-direction:column;line-height:1.05}.brand small{font:500 11px Outfit,system-ui,sans-serif;color:var(--mute);letter-spacing:.02em;margin-top:2px}
+@media(max-width:480px){.brand small{display:none}}
+@media(max-width:480px){.net.ok{display:none}}
+@media(max-width:360px){.brand{font-size:16px}}
+@media(max-width:430px){.mode .lbl{display:none}.mode{padding-right:5px}}
+.top>*{flex:none}.top .brand{flex:1 1 auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--mute);font-size:11.5px;font-weight:600;position:relative;min-height:56px}
+.tabbar a .ic{width:24px;height:24px}
+.tabbar a[aria-current=page]{color:var(--vio)}
+.tabbar a[aria-current=page]::before{content:"";position:absolute;top:6px;width:52px;height:32px;border-radius:99px;background:var(--lav);z-index:-1}
+main{padding-bottom:calc(var(--tab) + 18px)}
+.view[hidden]{display:none}
+.chips{position:sticky;top:var(--top);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips div{display:flex;gap:6px;overflow-x:auto;padding:10px max(4.5vw,14px);max-width:1040px;margin:0 auto;scrollbar-width:none}
+.chips div::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:14px;border:1px solid var(--line);border-radius:22px;height:68px;padding-bottom:0;box-shadow:0 10px 30px #0002}main{padding-bottom:110px}}
+</style>
+<header class="top">
+  <a class="brand" href="#home" aria-label="ARMYVERSE, KL Concert Edition: home"><i aria-hidden="true">AV</i><span>ARMYVERSE<small>KL Concert Edition</small></span></a>
+  <span class="net" id="net" hidden></span>
+  <button type="button" class="mode" id="modeSw" role="switch" aria-checked="false" aria-label="ARIRANG colours"><span class="trk" aria-hidden="true"></span><span class="lbl">ARIRANG</span></button>
+  <button type="button" class="sos" id="sosBtn" aria-haspopup="dialog"><svg class="ic"><use href="#i-sos"/></svg>SOS</button>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<style>
+.tk{position:relative;border-radius:26px;color:#f7f1ff;box-shadow:0 18px 40px -18px #2d0f5799}
+.tk-main{position:relative;overflow:hidden;border-radius:26px 26px 0 0;padding:18px 20px 20px;background:radial-gradient(110% 80% at 100% 0%,#7a3fc4 0%,transparent 58%),linear-gradient(165deg,#3b1470,#250a45 75%)}
+.tk-main::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid #ffffff1c;box-shadow:0 0 0 18px #ffffff08,0 0 0 40px #ffffff06;pointer-events:none}
+[data-mode=arirang] .tk{box-shadow:0 18px 40px -18px #000c}
+[data-mode=arirang] .tk-main{background:radial-gradient(110% 80% at 100% 0%,#7d0f1c 0%,transparent 58%),linear-gradient(165deg,#1b1414,#0b0909 75%);box-shadow:inset 0 5px 0 #2b3a67}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#d9c8f6}
+.tk-top .fm{border:1px solid #ffffff33;border-radius:99px;padding:2px 9px;letter-spacing:0;font-weight:500}
+[data-mode=arirang] .tk-top{color:#d8cfc3}
+.tk .hi{font-size:15px;color:#e6d9fb;margin:0 0 2px}
+[data-mode=arirang] .tk .hi{color:#e2dbd1}
+.tk h1{font:600 clamp(32px,9vw,46px)/1.02 Fraunces,Georgia,"Times New Roman",serif;margin:0 0 4px;letter-spacing:-.015em}
+.tk h1 span{display:block;font:500 clamp(16px,4.4vw,19px)/1.3 Outfit,system-ui,sans-serif;color:#d9c8f6;letter-spacing:0;margin-top:6px}
+[data-mode=arirang] .tk h1 span{color:#d8cfc3}
+.seg{display:inline-flex;background:#ffffff1c;border-radius:14px;padding:4px;gap:4px;margin-top:14px}
+.seg button{border:0;background:transparent;color:#f7f1ff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;min-height:42px}
+.seg button[aria-pressed=true]{background:#fff;color:#2d0f57}
+[data-mode=arirang] .seg button[aria-pressed=true]{color:#151111}
+.cdl{margin:18px 0 6px;font-size:13px;color:#d9c8f6;font-weight:500}
+[data-mode=arirang] .cdl{color:#d8cfc3}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}
+.cd div{text-align:center;padding:2px 0;position:relative}
+.cd div+div::before{content:"";position:absolute;left:0;top:16%;bottom:28%;width:1px;background:#ffffff2e}
+.cd b{display:block;font:600 clamp(40px,12.5vw,64px)/1 Fraunces,Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd span{font-size:12.5px;color:#d9c8f6}
+[data-mode=arirang] .cd span{color:#d8cfc3}
+.cdmsg{font:600 26px/1.2 Fraunces,Georgia,serif;margin:6px 0 16px}
+.hrow{display:flex;gap:8px;flex-wrap:wrap}
+.hrow a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px 16px;border-radius:14px;background:#fff;color:#2d0f57;font-weight:700;text-decoration:none;font-size:14.5px;transition:transform .12s}
+.hrow a:active{transform:scale(.97)}
+[data-mode=arirang] .hrow a{color:#151111}
+.hrow a.alt{background:#ffffff1f;color:#fff}
+.hrow .ic{width:18px;height:18px}
+.hrow a{flex:1 1 auto;justify-content:center}
+@media(max-width:360px){.hrow a{padding:8px 10px;font-size:14px}.tk-main,.tk-stub{padding-left:16px;padding-right:16px}.tk-f dd{font-size:14px}.tk-f{gap:8px}}
+.tk-perf{position:relative;height:2px;background:repeating-linear-gradient(90deg,#c9b6ea 0 8px,transparent 8px 15px);margin:0 18px}
+.tk-perf::before,.tk-perf::after{content:"";position:absolute;top:-12px;width:26px;height:26px;border-radius:50%;background:var(--bg)}
+.tk-perf::before{left:-31px}.tk-perf::after{right:-31px}
+.tk-stub{background:var(--card);color:var(--ink);border-radius:0 0 26px 26px;padding:14px 20px 16px;border:1px solid var(--line);border-top:0}
+.tk-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;margin:0}
+.tk-f dt{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.tk-f dd{margin:2px 0 0;font-weight:700;font-size:15px;line-height:1.25}
+.tk-f .w{grid-column:1/-1}
+.tk-seat{margin-top:12px;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--pinks);color:var(--ink);text-decoration:none;transition:transform .12s}
+.tk-seat:active{transform:scale(.98)}
+.tk-seat .ic{color:var(--pink)}
+.tk-seat b{display:block}
+.tk-seat>span{flex:1}
+.next{margin-top:12px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px dashed var(--vio);background:transparent;border-radius:16px;padding:12px 14px;color:var(--ink);font-size:15px}
+.next .ic{color:var(--vio)}
+.next b{color:var(--vio)}
+.next>span{flex:1}
+.ann{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ann li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ann p{margin:6px 0 0}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 4px 12px;font-size:12.5px;font-weight:600;line-height:1.15;text-align:center;min-height:88px}
+.quick .qi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--lav);color:var(--vio)}
+.quick .qi.red{background:#fde4e6;color:#b2202f}
+.ready{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--vio) calc(var(--p)*1%),var(--lav) 0)}
+.ring b{width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 24px Fraunces,Georgia,serif}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.todo button{width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:6px 0;text-align:left;font-size:15px;min-height:36px}
+.todo .ic{width:18px;height:18px}
+.todo .d{color:var(--ok)}.todo .n{color:var(--mute)}
+.todo .d+span{text-decoration:line-through;color:var(--mute)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.feat button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px;display:grid;gap:4px}
+.feat .when{color:var(--vio);font-weight:700;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="view" id="v-home" data-view="home" aria-label="Home">
+  <div class="sec">
+    <div class="tk">
+      <div class="tk-main">
+        <div class="tk-top"><span>ADMIT ONE · ARMY</span><span class="fm">Fan-made kit</span></div>
+        <p class="hi" id="greet">Annyeong, ARMY 💜</p>
+        <h1>BTS ARIRANG<span>World Tour · Kuala Lumpur</span></h1>
+        <div class="seg" role="group" aria-label="Choose your night">
+          <button type="button" data-n="12" aria-pressed="true">Sat 12 Dec</button>
+          <button type="button" data-n="13" aria-pressed="false">Sun 13 Dec</button>
+        </div>
+        <p class="cdl" id="cdl">Until showtime</p>
+        <div id="cd" class="cd" aria-live="off"></div>
+        <div class="hrow">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=TM+Stadium+Nasional+Bukit+Jalil&amp;travelmode=transit" target="_blank" rel="noopener"><svg class="ic"><use href="#i-train"/></svg>Directions</a>
+          <a class="alt" href="#concert" data-go="concert:travel"><svg class="ic"><use href="#i-map"/></svg>Routes</a>
+        </div>
+      </div>
+      <div class="tk-perf" aria-hidden="true"></div>
+      <div class="tk-stub">
+        <dl class="tk-f">
+          <div><dt>Date</dt><dd id="tkDate">Sat 12 Dec</dd></div>
+          <div><dt>Show</dt><dd>7:30 PM <span class="small">MYT</span></dd></div>
+          <div><dt>Gate</dt><dd id="tkGate">On ticket</dd></div>
+          <div class="w"><dt>Venue</dt><dd>TM Stadium Nasional, Bukit Jalil</dd></div>
+        </dl>
+        <a class="tk-seat" id="homeSeat" href="#plan" data-go="plan:myseat"></a>
+      </div>
+    </div>
+    <button type="button" class="next" id="nextStep"></button>
+  </div>
+
+  <div class="sec">
+    <div class="hd"><h2>Latest updates</h2><span class="small" id="lastChecked">Checked 7 Dec 2026</span></div>
+    <ul class="ann" id="ann">
+      <li><span class="st st-pend">Not announced yet</span><p><b id="gates-line">Gates: not announced yet.</b> Bag rules and late-train hours for BTS also haven't been published. Watch Live Nation Malaysia (@livenation.my).</p></li>
+      <li><span class="st st-off">Officially confirmed</span><p>Show starts <b>7:30 PM</b> both nights. Phones are the only recording device allowed: no cameras, selfie sticks, tripods or live streaming.</p><p class="src">Live Nation Malaysia event page · checked 6 Dec 2026</p></li>
+      <li><span class="st st-past">Historical guidance</span><p><b>No umbrellas.</b> Only transparent or disposable raincoats were allowed at The Weeknd's show in November. Bags no bigger than A4.</p><p class="src">Live Nation Malaysia, The Weeknd event guide · Oct 2026</p></li>
+      <li><span class="st st-off">Officially confirmed</span><p><b>Pay for trains with a Touch 'n Go card</b> or token. Rapid KL gates don't take bank cards yet.</p><p class="src">Malay Mail, 22 May 2026</p></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>Quick access</h2>
+    <div class="quick">
+      <button type="button" data-go="concert:travel"><span class="qi"><svg class="ic"><use href="#i-train"/></svg></span>Getting there</button>
+      <button type="button" data-go="concert:rules"><span class="qi"><svg class="ic"><use href="#i-shield"/></svg></span>Entry rules</button>
+      <button type="button" data-go="concert:seats"><span class="qi"><svg class="ic"><use href="#i-seat"/></svg></span>Find seat</button>
+      <button type="button" data-go="concert:weather"><span class="qi"><svg class="ic"><use href="#i-rain"/></svg></span>Rain plan</button>
+      <button type="button" data-go="concert:gohome"><span class="qi"><svg class="ic"><use href="#i-moon"/></svg></span>Getting home</button>
+      <button type="button" data-go="plan:pack"><span class="qi"><svg class="ic"><use href="#i-list"/></svg></span>Checklists</button>
+      <button type="button" data-go="army:sign"><span class="qi"><svg class="ic"><use href="#i-sign"/></svg></span>Fan sign</button>
+      <button type="button" data-sos="1"><span class="qi red"><svg class="ic"><use href="#i-sos"/></svg></span>Emergency</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Are you concert-ready?</h2>
+    <div class="card ready">
+      <div class="ring" id="ring" style="--p:0"><b id="ringTxt">0%</b></div>
+      <ul class="todo" id="todo"></ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="hd"><h2>Fan events this week</h2><button type="button" class="btn" data-go="explore:around">All events</button></div>
+    <div class="feat">
+      <button type="button" data-go="explore:around"><span class="st st-off" style="justify-self:start">Officially confirmed</span><b style="font-size:18px">BTS POP-UP: ARIRANG</b><span class="when">Until 14 Dec · 10 AM – 10 PM</span><span class="small">The Starhill, Bukit Bintang. Booking required.</span></button>
+      <button type="button" data-go="explore:around"><span class="st st-unv" style="justify-self:start">To be verified</span><b style="font-size:18px">BTSinKL LED billboard</b><span class="when">9 – 15 Dec</span><span class="small">Jalan Imbi. A photo stop near the pop-up.</span></button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>How to read the labels</h2>
+    <div class="card"><div class="legend">
+      <span class="st st-off">Officially confirmed</span><span class="st st-past">Historical guidance</span><span class="st st-pend">Not announced yet</span><span class="st st-unv">To be verified</span><span class="st st-com">Community-sourced</span><span class="st st-est">Estimate</span>
+    </div>
+    <ul class="ul small" style="margin:10px 0 0"><li><b>Officially confirmed</b>: published by Live Nation, GoLive Asia, Rapid KL, the pop-up organiser or BIGHIT MUSIC.</li><li><b>Historical guidance</b>: what happened at earlier concerts at this stadium. Useful, but not a BTS rule.</li><li><b>Community-sourced</b>: compiled by fans from official plans or notices; not checked against the original by us.</li><li><b>To be verified</b>: reported once or approximate. Double-check before relying on it.</li><li><b>Not announced yet</b>: waiting on the organiser. <b>Estimate</b>: our own calculation.</li></ul><p class="small" style="margin:8px 0 0">This is a fan-made kit, not an official BTS, HYBE, BIGHIT MUSIC or Live Nation app.</p></div>
+  </div>
+</section>
+
+<!-- ================= CONCERT ================= -->
+<style>
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{position:relative;counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.steps .num{grid-row:span 2;width:40px;height:40px;border-radius:13px;background:var(--lav);color:var(--vio);display:grid;place-items:center;position:relative}
+.steps .num::after{content:counter(s);position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--vio);color:var(--ld29);font-size:11px;font-weight:700;display:grid;place-items:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:35px;top:58px;bottom:-12px;width:2px;background:repeating-linear-gradient(180deg,var(--lav2) 0 5px,transparent 5px 9px)}
+.steps .ml{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--vio);margin-bottom:1px}
+.steps .mlink{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-top:2px}
+.steps .mlink .ic{width:15px;height:15px}
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.subtabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;min-height:42px}
+.subtabs button[aria-selected=true]{background:var(--vio);color:var(--ld29);border-color:transparent}
+.mapw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:720px){.mapw{grid-template-columns:minmax(0,1fr)}}
+.smap{width:100%;height:auto;display:block;border-radius:14px}
+.smap .bg{fill:var(--ld30)}.smap .road{stroke:var(--ld31);stroke-width:10;fill:none}
+.smap .rail{stroke:#e0457f;stroke-width:4;stroke-dasharray:10 5;fill:none}
+.smap .std{fill:var(--card);stroke:var(--vio);stroke-width:6}.smap .pit{fill:var(--ld32)}
+.smap .arena{fill:var(--card);stroke:var(--mute);stroke-width:2}
+.smap text{font:600 10px Outfit,system-ui,sans-serif;fill:var(--ink)}
+.smap .pin{cursor:pointer}.smap .pin circle{stroke:#fff;stroke-width:2}.smap .pin circle[fill=transparent]{stroke:none}.smap .pin text{font-size:11px}.smap .pin text{fill:#fff;font-size:10px;font-weight:700}
+.smap .pin.on circle{stroke:var(--ink);stroke-width:3}.smap .pin:focus-visible{outline:none}.smap .pin:focus-visible circle{stroke:var(--pink);stroke-width:4}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);margin-top:8px}
+.lgd i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.pay{border-left:5px solid var(--pink)}
+details.fold summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--vio);font-weight:600}
+details.fold[open] summary::after{content:"–"}
+details.fold ol{margin:6px 0 10px;padding-left:22px}details.fold li{margin:6px 0}
+.rule h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.seatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:720px){.seatwrap{grid-template-columns:minmax(0,1fr)}}
+.seatmap{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.seatmap .l3{fill:var(--ld33)}.seatmap .l2{fill:var(--ld34)}.seatmap .l1{fill:var(--ld35)}
+.seatmap .pitch{fill:var(--ld36)}.seatmap .blk{fill:var(--ld37);stroke:var(--vio);stroke-width:1.5}
+.seatmap .run{stroke:#e0457f;stroke-width:5;stroke-linecap:round}.seatmap .stg{fill:#e0457f}
+.seatmap text{font:600 11px Outfit,system-ui,sans-serif;fill:var(--ink)}.seatmap .bl{font-size:16px;font-weight:700;fill:var(--vio)}.seatmap .stt{fill:#fff;font-size:10px;font-weight:700}
+[data-mode=arirang] .seatmap .l3{fill:var(--ld38)}[data-mode=arirang] .seatmap .l2{fill:var(--ld39)}[data-mode=arirang] .seatmap .l1{fill:var(--ld40)}[data-mode=arirang] .seatmap .pitch{fill:var(--ld41)}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.res{margin-top:12px;padding:14px;border-radius:16px;background:var(--lav)}
+.res b.big{display:block;font:600 22px Fraunces,Georgia,serif}
+table.cats{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cats th,table.cats td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cats th{font-size:13px;color:var(--mute);font-weight:600}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.wx .day{display:flex;gap:14px;align-items:flex-start}
+.wx .ic2{font-size:42px;line-height:1;flex:none}
+.wx .t{font:600 26px Fraunces,Georgia,serif;color:var(--vio);white-space:nowrap}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.acts ol{margin:0;padding-left:26px}.acts li{margin:5px 0}
+.acts li i{color:var(--mute);font-style:normal;font-size:13px}.acts li.sur{color:var(--pink);font-weight:700}
+.plan{display:grid;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-weight:600;min-height:44px;font-size:14.5px}
+.opts button[aria-pressed=true]{background:var(--vio);color:var(--ld29);border-color:transparent}
+.leaveout{margin-top:14px;padding:16px;border-radius:18px;background:var(--lav)}
+.leaveout b{display:block;font:600 clamp(34px,9vw,44px)/1.05 Fraunces,Georgia,serif;color:var(--vio);white-space:nowrap}
+</style>
+<section class="view" id="v-concert" data-view="concert" aria-label="Concert" hidden>
+  <nav class="chips" aria-label="Concert sections"><div>
+    <button type="button" data-sub="travel">Getting there</button><button type="button" data-sub="rules">Entry rules</button><button type="button" data-sub="seats">Seats</button><button type="button" data-sub="weather">Rain plan</button><button type="button" data-sub="gohome">Getting home</button><button type="button" data-sub="setlist">Setlist</button>
+  </div></nav>
+
+  <div class="sec" id="travel">
+    <h2>Getting there</h2>
+    <p class="lead">Take the train if you can. Roads around Bukit Jalil jam badly on concert days and parking is very limited.</p>
+    <div class="subtabs" role="tablist" aria-label="Getting there">
+      <button type="button" role="tab" id="gt-route" aria-selected="true" aria-controls="gp-route">Your route</button>
+      <button type="button" role="tab" id="gt-map" aria-selected="false" aria-controls="gp-map">Map</button>
+      <button type="button" role="tab" id="gt-grab" aria-selected="false" aria-controls="gp-grab">Grab &amp; taxi</button>
+      <button type="button" role="tab" id="gt-drive" aria-selected="false" aria-controls="gp-drive">Driving</button>
+      <button type="button" role="tab" id="gt-gates" aria-selected="false" aria-controls="gp-gates">Gates &amp; bags</button>
+    </div>
+
+    <div role="tabpanel" id="gp-route" aria-labelledby="gt-route">
+      <div class="card">
+        <label for="from" style="margin-top:0">Where are you starting from?</label>
+        <select id="from">
+          <option value="city">KL city centre, Bukit Bintang or Chinatown</option>
+          <option value="sentral">KL Sentral</option>
+          <option value="klcc">KLCC or the Ampang side</option>
+          <option value="mrt">MRT Putrajaya Line</option>
+          <option value="airport">KLIA / KLIA2 airport</option>
+          <option value="sg">Singapore or Johor</option>
+          <option value="grab">Grab / e-hailing</option>
+          <option value="car">Driving</option>
+        </select>
+        <div id="routeNote" style="margin-top:10px"></div>
+      </div>
+      <ol class="steps" id="routeSteps"></ol>
+      <div class="row"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=TM+Stadium+Nasional+Bukit+Jalil&travelmode=transit" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map"/></svg>Live directions in Google Maps</a><button type="button" class="btn" data-go="plan:leave"><svg class="ic"><use href="#i-clock"/></svg>When should I leave?</button></div>
+      <div class="card pay" style="margin-top:12px"><b>Paying for trains:</b> LRT and MRT gates take a <b>Touch 'n Go card</b> or a token from the machine. Bank cards and phone wallets don't work at Rapid KL gates yet; only the airport trains take them. <button type="button" class="btn" style="margin-top:8px;min-height:40px" data-go="explore:tng">How to get a Touch 'n Go card</button><p class="src">Source: <a href="https://www.malaymail.com/news/malaysia/2026/05/22/coming-soon-kls-trains-buses-to-allow-credit-cards-for-tap-in-tap-out-prasarana-says-project-in-award-stage/220862" target="_blank" rel="noopener">Malay Mail, 22 May 2026</a></p></div>
+    </div>
+
+    <div role="tabpanel" id="gp-map" aria-labelledby="gt-map" hidden>
+      <div class="mapw">
+        <div class="card" style="padding:10px">
+          <svg class="smap" viewBox="0 0 360 310" role="group" aria-label="Schematic map around TM Stadium Nasional. Tap a pin for details.">
+            <rect class="bg" width="360" height="310"/>
+            <path class="road" d="M0 78H360"/><text x="236" y="96">Jalan Merah Caga</text>
+            <path class="rail" d="M0 44H360"/><text x="8" y="36">LRT Sri Petaling Line</text>
+            <ellipse class="std" cx="180" cy="175" rx="72" ry="58"/><ellipse class="pit" cx="180" cy="175" rx="40" ry="30"/>
+            <text x="180" y="179" text-anchor="middle">Stadium</text>
+            <circle class="arena" cx="310" cy="196" r="24"/><text x="310" y="236" text-anchor="middle">Unifi Arena</text>
+            <g id="pins"></g>
+            <rect x="8" y="284" width="138" height="20" rx="10" fill="#0000004d"/><text x="77" y="298" text-anchor="middle" style="fill:#fff;font-size:10px">Schematic · not to scale</text>
+          </svg>
+          <div class="lgd"><span><i style="background:#e6007e"></i>Train</span><span><i style="background:#5b1fa8"></i>Gate</span><span><i style="background:#1f8a5b"></i>Grab</span><span><i style="background:#2b3a67"></i>Parking / mall</span><span><i style="background:#c8102e"></i>Hospital</span></div>
+          <p class="small" style="margin:6px 0 0">Schematic, not to scale. Gate and hub positions are approximate.</p>
+        </div>
+        <div class="card" id="pinfo" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="gp-grab" aria-labelledby="gt-grab" hidden>
+      <div class="grid2">
+        <div class="card rule"><h3>Use the Endah Parade hub <span class="st st-past">Historical guidance</span></h3><ul class="ul">
+          <li>At The Weeknd's show in November, Live Nation pointed Grab and other e-hailing riders to <b>Endah Parade</b> mall in Sri Petaling, about 15 minutes' walk from the stadium.</li>
+          <li>Set Endah Parade as both drop-off and pick-up. Cars can't stop on Jalan Merah Caga or Jalan Barat.</li></ul>
+          <a class="btn" style="margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=Endah+Parade+Sri+Petaling" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Endah Parade on Maps</a>
+          <p class="src">Live Nation Malaysia, The Weeknd event guide · Oct 2026</p></div>
+        <div class="card"><h3>After the show</h3><ul class="ul">
+          <li>Expect long waits and surge prices. Walk to the hub, or further, before you book.</li>
+          <li>There's no official concert taxi stand. Never take rides from unlicensed drivers.</li>
+          <li>Keep at least 20% battery for booking.</li></ul></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="gp-drive" aria-labelledby="gt-drive" hidden>
+      <div class="grid2">
+        <div class="card rule"><h3>Parking is very limited <span class="st st-past">Historical guidance</span></h3><ul class="ul">
+          <li>Only car parks B, D, E and F inside KL Sports City opened, and they filled early.</li>
+          <li>Alternatives were MRANTI Park and Calvary Convention Centre, run by private operators.</li>
+          <li>Leaving a stadium car park after a show can take over an hour.</li></ul>
+          <p class="src">Live Nation Malaysia, The Weeknd event guide · Oct 2026</p></div>
+        <div class="card"><h3>Better: Park &amp; Ride</h3><ul class="ul">
+          <li>Park at an LRT or MRT station car park on the way in, then take the train.</li>
+          <li>Tap in and out of the station car park with the same Touch 'n Go card.</li>
+          <li>Check live parking spaces in Rapid KL's PULSE app.</li></ul></div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="gp-gates" aria-labelledby="gt-gates" hidden>
+      <div class="grid2">
+        <div class="card"><h3>Which gate?</h3><ul class="ul">
+          <li>Your gate letter is printed on your e-ticket. Staff usually won't let you use a different gate.</li>
+          <li>Gate B is the closest to the LRT station. See the Map tab for all gates.</li>
+          <li>BTS gate times aren't announced. At The Weeknd's show, doors opened 3¾ hours before showtime.</li>
+          <li>Expect metal-detector checks and no re-entry.</li></ul></div>
+        <div class="card rule"><h3>Bag storage <span class="st st-past">Historical guidance</span></h3><ul class="ul">
+          <li>RM15 per bag, Visa or Mastercard only, from noon.</li>
+          <li>Counter 1 for Gates A and B, Counter 2 for Gate C, Counter 3 for Gates E and F.</li>
+          <li>Keep your receipt. Queues after the show are long, so pack light.</li></ul>
+          <p class="src">Live Nation Malaysia, The Weeknd event guide · Oct 2026</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="rules">
+    <h2>Entry rules</h2>
+    <p class="lead">Live Nation's BTS event guide isn't out yet. Confirmed rules are kept separate from what happened at earlier shows here.</p>
+    <div class="grid2">
+      <div class="card rule" id="rules-confirmed" style="border-top:5px solid var(--ok)"><h3>Confirmed for BTS KL <span class="st st-off">Officially confirmed</span></h3><ul class="ul">
+        <li>Security check at every entry. Arrive early.</li>
+        <li>Phones are the only recording device allowed. No cameras, video or audio recorders.</li>
+        <li>No selfie sticks or tripods, and no live streaming.</li>
+        <li>All-seated, open-air show on a 360° stage.</li>
+        <li>Seated sections are for ages 6 and up. Under-16s must come with a ticketed guardian aged 18+.</li>
+        <li>Buy and resell only through GoLive Asia, the official platform.</li></ul>
+        <p class="src"><a href="https://www.livenation.my/event/bts-world-tour-arirang-in-kuala-lumpur-kuala-lumpur-tickets-edp1675786" target="_blank" rel="noopener">Live Nation Malaysia event page</a> · checked 6 Dec 2026</p></div>
+      <div class="card rule" id="rules-likely" style="border-top:5px solid var(--warn)"><h3>Likely <span class="st st-past">Historical guidance</span></h3><ul class="ul">
+        <li>Bags no bigger than A4. No backpacks.</li>
+        <li>Power banks up to 10,000 mAh only.</li>
+        <li>No umbrellas. Only transparent or disposable raincoats.</li>
+        <li>No bottles, glass or metal containers. The same guide also said capless mineral water was OK, so check the BTS guide.</li>
+        <li>Posters and banners no bigger than A4.</li>
+        <li>Handheld fans were banned at one recent show; a neck fan is safer.</li></ul>
+        <p class="src"><a href="https://www.livenation.my/theweeknd2026-kl-eventguide" target="_blank" rel="noopener">The Weeknd guide</a> and <a href="https://www.livenation.my/mcr2026-kl-eventguide" target="_blank" rel="noopener">My Chemical Romance guide</a>, Live Nation Malaysia · Oct–Nov 2026</p></div>
+    </div>
+    <div class="card" style="margin-top:12px;border-left:5px solid var(--pink)"><h3 style="margin-bottom:6px">No cloakroom for suitcases</h3><p style="margin:0">There's no luggage storage for suitcases, and big bags won't get through security. Leave luggage at your hotel before heading to Bukit Jalil.</p></div>
+  </div>
+
+  <div class="sec" id="seats">
+    <h2>Find your seat</h2>
+    <p class="lead">The stage sits in the middle with four runways, and every ticket is a numbered seat. Type your section to see its level and category.</p>
+    <div class="seatwrap">
+      <div class="card">
+        <svg class="seatmap" viewBox="0 0 360 360" role="img" aria-label="Simplified stadium layout: centre stage with four runways, floor blocks A to D, and three seating levels in rings">
+          <ellipse class="l3" cx="180" cy="180" rx="172" ry="167"/><ellipse class="l2" cx="180" cy="180" rx="144" ry="137"/><ellipse class="l1" cx="180" cy="180" rx="116" ry="108"/><ellipse class="pitch" cx="180" cy="180" rx="92" ry="82"/>
+          <text x="180" y="32" text-anchor="middle">Level 3 · 301–334</text><text x="180" y="62" text-anchor="middle">Level 2 · 201–234</text><text x="180" y="90" text-anchor="middle">Level 1 · 101–134</text>
+          <rect class="blk" x="118" y="122" width="52" height="48" rx="6"/><text class="bl" x="144" y="152" text-anchor="middle">A</text>
+          <rect class="blk" x="190" y="122" width="52" height="48" rx="6"/><text class="bl" x="216" y="152" text-anchor="middle">B</text>
+          <rect class="blk" x="190" y="190" width="52" height="48" rx="6"/><text class="bl" x="216" y="220" text-anchor="middle">C</text>
+          <rect class="blk" x="118" y="190" width="52" height="48" rx="6"/><text class="bl" x="144" y="220" text-anchor="middle">D</text>
+          <path class="run" d="M180 112V248M106 180H254"/><circle class="stg" cx="180" cy="180" r="20"/><text class="stt" x="180" y="184" text-anchor="middle">STAGE</text>
+          <text x="180" y="275" text-anchor="middle">Floor blocks A–D (VIP &amp; CAT 1)</text>
+        </svg>
+        <p class="small" style="margin:8px 0 0">Simplified drawing, not to scale.</p>
+      </div>
+      <div>
+        <div class="card">
+          <form class="find" id="findForm"><div><label for="findSec" style="margin-top:0">Your section</label><input id="findSec" inputmode="text" autocomplete="off" placeholder="e.g. 302, 208A or C12" maxlength="8"></div><button class="btn pri" type="submit">Check</button></form>
+          <div class="res" id="findRes" aria-live="polite"><span class="small">Your section is printed on your e-ticket, e.g. "CAT 2 · Section 114 · Row AA · Seat 12".</span></div>
+          <p class="src"><span class="st st-com">Community-sourced</span> Category positions read from the official seat plan by fan guides (<a href="https://kpopgo.art/news/bts-arirang-southeast-asia-seat-map-ticket-guide" target="_blank" rel="noopener">kpopgo</a>, <a href="https://bts-kl-3d.pages.dev/" target="_blank" rel="noopener">BTS KL seat view</a>). Check the <a href="https://www.golive-asia.com/" target="_blank" rel="noopener">official plan on GoLive Asia</a>.</p>
+        </div>
+        <ul class="ul" style="margin-top:12px">
+          <li>Sections in the <b>100s</b> are closest to the field, <b>200s</b> the middle tier, <b>300s</b> the top tier.</li>
+          <li>Row letters start at the front of each level: A, B … Z, then AA, BB.</li>
+          <li><b>Floor</b> tickets are portable chairs on flat ground in blocks A–D.</li>
+          <li>Sections marked <b>RV</b> are sold as restricted view: part of the stage may be blocked.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="card fold" style="margin-top:12px"><summary>All ticket categories</summary>
+      <table class="cats"><thead><tr><th>Category</th><th>Where</th></tr></thead><tbody id="catRows"></tbody></table>
+    </details>
+  </div>
+
+  <div class="sec" id="weather">
+    <h2>Rain plan</h2>
+    <p class="lead">December is KL's rainy season and the stadium is open-air. Afternoon and evening storms are common, so plan for rain.</p>
+    <div class="wx" id="wx-forecast">
+      <div class="card day"><div class="ic2" aria-hidden="true">🌧️</div><div><h3>Sat 12 Dec</h3><div class="t">33° / 25°C</div><p>Heavy showers likely around gate time (5–7 PM), easing to light showers from 8 PM and clearing by about 11 PM.</p></div></div>
+      <div class="card day"><div class="ic2" aria-hidden="true">⛈️</div><div><h3>Sun 13 Dec</h3><div class="t">32° / 24°C</div><p>Thunder showers likely 5–7 PM, then heavy showers until about 9 PM, easing to light rain and clearing by about 11 PM.</p></div></div>
+    </div>
+    <p class="small" id="wx-updated" style="margin-top:8px">Forecast checked 7 Dec 2026, 2:30 PM MYT. Forecasts this far ahead change often.</p>
+    <div class="card" style="margin-top:12px"><h3 style="margin-bottom:8px">What to do about rain</h3><ul class="ul">
+      <li><b>No umbrellas.</b> Expect them to be refused at the gate. <span class="st st-past">Historical guidance</span></li>
+      <li><b>Clear or disposable poncho only.</b> Heavy-duty raincoats were refused at the last show. <span class="st st-past">Historical guidance</span></li>
+      <li>The floor has no roof. Seats under the roof edge stay drier, but wind blows rain in.</li>
+      <li>Zip-lock your phone and ticket, and wear shoes that can get wet.</li></ul>
+      <div class="row"><a class="btn" href="https://www.met.gov.my/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cloud"/></svg>Live forecast: MET Malaysia</a></div>
+      <p class="src"><a href="https://www.livenation.my/theweeknd2026-kl-eventguide" target="_blank" rel="noopener">Live Nation, The Weeknd guide</a> · <a href="https://thesmartlocal.my/rainy-concert-experience/" target="_blank" rel="noopener">TheSmartLocal, Nov 2026</a></p></div>
+  </div>
+
+  <div class="sec" id="gohome">
+    <h2>Getting home</h2>
+    <p class="lead">A full stadium empties at once. Plan your way back before the show starts.</p>
+    <div class="grid2">
+      <div class="card rule" id="train-home"><h3>Late trains <span class="st st-past">Historical guidance</span></h3><ul class="ul">
+        <li>Exits were one-way and in phases. Follow the flow to the LRT; don't walk against the crowd.</li>
+        <li>At The Weeknd's show, Bukit Jalil station reportedly stayed open until about 12:30 AM.</li>
+        <li>Changing lines cut that short: about 11:30 PM to the Kelana Jaya Line, Monorail or MRT Kajang Line, and about midnight to the Ampang or MRT Putrajaya Line.</li>
+        <li>Rapid KL hasn't announced BTS hours. Check the PULSE app on the day.</li></ul>
+        <p class="src"><span class="st st-com">Community-sourced</span> Train times compiled by fans from Rapid KL's November notice; not checked against the original.</p></div>
+      <div class="card rule" style="border-left:5px solid var(--pink)"><h3>Sunday 13 Dec: be careful <span class="st st-unv">To be verified</span></h3><ul class="ul">
+        <li>Without extra service, the normal last train towards the city on Sundays is around 11:25 PM. The Sunday show most needs an extension.</li>
+        <li>Late back-up to KL Sentral: LRT two stops to Bandar Tasik Selatan, then the KLIA Transit to KL Sentral, which normally runs later.</li>
+        <li>Grab: walk to the Endah Parade hub, or further, before booking.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sec" id="setlist">
+    <div class="hd"><h2>The setlist</h2><span class="st st-past">Historical guidance · Bangkok, 3 Dec</span></div>
+    <p class="lead">The tour has kept the same order so far, but two surprise slots change every night. Songs marked <b>new</b> are from the ARIRANG album. Skip this if you want to be surprised!</p>
+    <details class="card fold"><summary>Show the setlist (spoilers)</summary>
+    <div class="acts" style="margin-top:8px">
+      <div><h3>Act 1</h3><ol><li>Hooligan <i>new</i></li><li>Aliens <i>new</i></li><li>Run BTS (remix)</li><li>they don't know 'bout us <i>new</i></li><li>Like Animals <i>new</i></li><li>FAKE LOVE (remix)</li><li>SWIM <i>new · lead single</i></li><li>Merry Go Round <i>new</i></li></ol></div>
+      <div><h3>Act 2</h3><ol start="9"><li>2.0 <i>new</i></li><li>NORMAL <i>new</i></li><li>Not Today (remix)</li><li>MIC Drop</li><li>FYA <i>new</i></li><li>FIRE (FYA mash-up)</li><li>Body to Body <i>new</i></li><li>IDOL (remix)</li></ol></div>
+      <div><h3>Act 3</h3><ol start="17"><li>Come Over</li><li>Butter</li><li>Dynamite</li><li class="sur">Surprise song #1</li><li class="sur">Surprise song #2</li><li>Please <i>new</i></li><li>Into the Sun <i>new · album closer</i></li></ol></div>
+    </div>
+    <p class="src">Bangkok's first-night surprises: "Embarrassed" and "Boy With Luv". Source: <a href="https://www.setlist.fm/setlist/bts/2026/rajamangala-national-stadium-bangkok-thailand-3374646d.html" target="_blank" rel="noopener">setlist.fm</a></p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= EXPLORE KL ================= -->
+<style>
+.ev .when{color:var(--vio);font-weight:700;margin:2px 0 10px}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.places a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:56px}
+.places .pi{width:36px;height:36px;border-radius:12px;background:var(--lav);color:var(--vio);display:grid;place-items:center;flex:none}
+.places span{flex:1}.places small{display:block;color:var(--mute);font-size:13px}
+.places .ic.go{width:18px;height:18px;color:var(--mute)}
+</style>
+<section class="view" id="v-explore" data-view="explore" aria-label="Explore KL" hidden>
+  <nav class="chips" aria-label="Explore sections"><div><button type="button" data-sub="around">Fan events</button><button type="button" data-sub="tng">Touch 'n Go</button><button type="button" data-sub="places">Places &amp; maps</button></div></nav>
+  <div class="sec" id="around">
+    <h2>Around KL this week</h2>
+    <p class="lead">Official BTS things to do before or between the two nights. They're in Bukit Bintang, not near the stadium.</p>
+    <div class="grid2 ev">
+      <div class="card" style="border-top:5px solid var(--pink)"><span class="st st-off">Officially confirmed</span><h3 style="font-size:21px;margin-top:8px">BTS POP-UP: ARIRANG</h3><p class="when">27 Nov – 14 Dec · daily 10 AM – 10 PM</p><ul class="ul">
+        <li><b>Where:</b> Main Atrium, The Starhill, 181 Jalan Bukit Bintang.</li>
+        <li><b>What:</b> the official HYBE tour and album merch shop. Buy here to skip stadium merch queues.</li>
+        <li><b>Entry:</b> free, but <b>book a date and time slot</b> online. The booking site works on phones only; show your QR code.</li>
+        <li>Walk-ins only when booked slots are cancelled.</li></ul>
+        <div class="row"><a class="btn pri" href="https://bts-popup-booking.venue.zone/en/26/kualalumpur-2026" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Book a slot</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Starhill+Kuala+Lumpur" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Map</a></div>
+        <p class="src">Official booking page · bookings open until 14 Dec</p></div>
+      <div class="card"><span class="st st-unv">To be verified</span><h3 style="font-size:21px;margin-top:8px">BTSinKL LED billboard</h3><p class="when">9 – 15 Dec · loops 6:30 AM – 12:30 AM</p><ul class="ul">
+        <li><b>Where:</b> Jalan Imbi, near Bukit Bintang.</li>
+        <li>A giant vertical screen for BTS's KL shows. A good photo stop on your pop-up day.</li></ul>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jalan+Imbi+Kuala+Lumpur" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Jalan Imbi on Maps</a></div>
+        <p class="src">Source: <a href="https://www.redbus.my/travel-guide/things-to-do-in-kuala-lumpur-during-bts-concert-malaysia/" target="_blank" rel="noopener">redBus travel guide</a>, Nov 2026</p></div>
+    </div>
+  </div>
+  <div class="sec" id="tng">
+    <h2>Touch 'n Go card</h2>
+    <p class="lead">You need one for the LRT and MRT. It takes five minutes to get.</p>
+    <ol class="steps" id="tngSteps">
+      <li><span class="num"><svg class="ic"><use href="#i-card"/></svg></span><b>Buy the card (about RM10)</b><span>At the customer service counter of any LRT, MRT or Monorail station (KL Sentral, KLCC…), or at 7-Eleven, KK Mart, Watsons or petrol stations. The RM10 has no credit on it.</span></li>
+      <li><span class="num"><svg class="ic"><use href="#i-globe"/></svg></span><b>Flying in?</b><span>KLIA and KLIA2 have convenience stores such as Watsons, 7-Eleven and KK Mart that sell the cards.</span></li>
+      <li><span class="num"><svg class="ic"><use href="#i-down"/></svg></span><b>Top up RM20–50</b><span>Use the station reload kiosk (cash or card) or the counter. Kiosks avoid the small fee convenience stores charge.</span></li>
+      <li><span class="num"><svg class="ic"><use href="#i-train"/></svg></span><b>Tap in and out</b><span>Tap the gate going in and coming out. Everyone needs their own card.</span></li>
+      <li><span class="num"><svg class="ic"><use href="#i-phone"/></svg></span><b>Top up by phone (optional)</b><span>In the Touch 'n Go eWallet app, choose "Reload Card" and hold the card to an NFC phone.</span></li>
+    </ol>
+    <p class="src">Sources: <a href="https://soulasia.com.my/news/touch-n-go-for-tourists-where-to" target="_blank" rel="noopener">Soul Asia</a>, <a href="https://www.touchngo.com.my/" target="_blank" rel="noopener">Touch 'n Go</a> · checked 6 Dec 2026</p>
+  </div>
+  <div class="sec" id="places">
+    <h2>Places &amp; maps</h2>
+    <p class="lead">Tap to open in Google Maps.</p>
+    <ul class="places" id="placeList"></ul>
+  </div>
+</section>
+
+<!-- ================= ARMY ================= -->
+<style>
+.gq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.gq b{display:block;font-size:17px;margin-bottom:4px}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.mem .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px}
+.mem b{font-size:18px}.mem .role{display:block;font-size:13px;color:var(--vio);font-weight:700;margin:2px 0 4px}
+.mem p{margin:0;font-size:15px}.mem a{font-size:14px;font-weight:600;display:inline-block;margin-top:4px}
+.bdg{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:21px;grid-row:span 3}
+.bdg svg{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;padding:3px;border-radius:50%;background:var(--card);border:2px solid currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 18px;margin:0}
+.gloss div{padding:10px 0;border-bottom:1px solid var(--line)}
+.gloss dt{font-weight:700}.gloss dd{margin:2px 0 0;color:var(--mute)}
+.chant{font:600 clamp(18px,4.8vw,22px)/1.4 Fraunces,Georgia,serif;color:var(--vio);margin:6px 0}
+h3.g3{font-size:21px;margin:24px 0 10px}
+.lb{column-width:240px;column-gap:12px}
+.look{break-inside:avoid;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:inline-block;width:100%}
+.look .fl{display:block;width:100%;height:auto}
+.look .tx{padding:14px 16px 16px}.look h3{font-size:19px;margin:0 0 2px}
+.look .vibe{color:var(--vio);font-weight:700;font-size:14px;margin:0 0 8px}
+.look ul{margin:0 0 10px;padding-left:18px;font-size:15px}.look li{margin:3px 0}
+.look .tip{font-size:14px;background:var(--lav);border-radius:12px;padding:8px 10px;margin:0}
+.pal{display:flex;gap:6px;margin:0 0 10px}.pal i{width:22px;height:22px;border-radius:50%;border:1px solid #0002}
+.rules8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.rules8 .card{padding:14px}.rules8 b{display:block;margin-bottom:3px}.rules8 p{margin:0;font-size:15px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:760px){.pp{grid-template-columns:minmax(0,1fr)}.pp .out{order:-1}}
+.ppcard{position:relative;overflow:hidden;border-radius:24px;color:#f7f1ff;padding:22px;min-height:270px;background:radial-gradient(90% 80% at 100% 0%,#8a4fd6 0%,transparent 60%),linear-gradient(155deg,#3b1470,#1e0838);box-shadow:0 14px 32px #2d0f5733}
+[data-mode=arirang] .ppcard{background:radial-gradient(90% 80% at 100% 0%,#8d1020 0%,transparent 60%),linear-gradient(155deg,#1b1414,#0b0909);box-shadow:0 14px 32px #0006}
+.ppcard .k{font-size:12px;letter-spacing:.08em;color:#d9c8f6;margin:0 0 12px;font-weight:600;padding-right:96px}
+[data-mode=arirang] .ppcard .k{color:#d8cfc3}
+.ppcard .flag{font-size:58px;line-height:1}
+.ppcard .ctry{font:600 clamp(26px,6.5vw,34px)/1.05 Fraunces,Georgia,serif;margin:8px 0 2px;overflow-wrap:anywhere}
+.ppcard .nm{font-size:18px;font-weight:600;margin:0 0 14px;overflow-wrap:anywhere}
+.ppcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.ppcard dt{color:#d9c8f6}.ppcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+[data-mode=arirang] .ppcard dt{color:#d8cfc3}
+.ppcard::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 85% 110%,#ffffff0d 0 1px,transparent 1px 14px);pointer-events:none}
+.ppcard .mrz{margin:16px -22px -22px;padding:10px 22px;background:#00000033;font:500 11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#efe6ff;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.ppcard .no{position:absolute;left:22px;bottom:62px;font-size:11px;color:#d9c8f6;letter-spacing:.06em}
+.ppcard .ctry,.ppcard .nm{max-width:100%;overflow-wrap:normal;word-break:normal}
+.stamp{position:absolute;right:14px;top:14px;width:104px;height:104px;border-radius:50%;border:3px solid #ff8cbb;color:#ff8cbb;display:grid;place-items:center;text-align:center;font-weight:700;font-size:11.5px;line-height:1.2;transform:rotate(-14deg)}
+.stamp b{display:block;font-size:17px}
+@media(max-width:400px){.stamp{width:84px;height:84px;font-size:9.5px}.stamp b{font-size:14px}}
+#sign{background:linear-gradient(180deg,var(--bg),var(--lav))}
+.prev{overflow:hidden;margin:14px auto 0;max-width:520px;aspect-ratio:16/9;border:8px solid #1b1424;box-shadow:0 10px 24px -12px #0008;border-radius:22px;min-height:120px;display:grid;place-items:center;text-align:center;padding:16px;font-weight:700;font-size:clamp(28px,8.5vw,52px);line-height:1.05;overflow-wrap:normal;word-break:keep-all}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sw button{width:46px;height:46px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--vio)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink);font-size:15px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--vio);flex:none}
+#stage{position:fixed;inset:0;z-index:200;display:none;place-items:center;text-align:center;padding:4vmin;font-weight:700;line-height:1;overflow:hidden;cursor:pointer;height:100vh;height:100dvh}
+#stage.on{display:grid}
+#stage.pulse{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(.55)}}
+#stageTxt{display:block;width:92vw;overflow-wrap:normal;word-break:keep-all;font-family:Outfit,system-ui,sans-serif}
+#stageX{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#0000004d;color:#fff;font-size:20px;opacity:.75}
+#stage small{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;font-size:13px;font-weight:500;opacity:.75}
+</style>
+<section class="view" id="v-army" data-view="army" aria-label="ARMY" hidden>
+  <nav class="chips" aria-label="ARMY sections"><div><button type="button" data-sub="guide">New to BTS?</button><button type="button" data-sub="outfits">Outfits</button><button type="button" data-sub="passport">Passport</button><button type="button" data-sub="sign">Fan sign</button></div></nav>
+
+  <div class="sec" id="guide">
+    <h2>New to BTS? Start here</h2>
+    <p class="lead">For the husbands, partners and friends coming along. Five minutes with this and you'll know who's on stage, why tonight matters, and what everyone around you is shouting.</p>
+    <div class="gq">
+      <div class="card"><b>Who they are</b><p style="margin:0">Seven Korean singers, rappers and dancers who debuted in 2013. Among the biggest music acts in the world, known for their songs, choreography and closeness to fans.</p></div>
+      <div class="card"><b>Why this tour matters</b><p style="margin:0">Their first full world tour since 2022, after every member finished military service in Korea, and their first Malaysia concert since 2015.</p></div>
+      <div class="card"><b>What ARIRANG means</b><p style="margin:0">The tour is named after their 2026 album <i>ARIRANG</i> (out 20 March). Arirang is a centuries-old Korean folk song about longing and reunion. The lead single is "SWIM".</p></div>
+      <div class="card"><b>What the show looks like</b><p style="margin:0">The stage is in the middle of the stadium (360°), so the members face every direction. Three acts, with chat breaks called "ments".</p></div>
+    </div>
+    <h3 class="g3">The seven members</h3>
+    <div class="mem" id="mem"></div>
+    <h3 class="g3">Words you'll hear tonight</h3>
+    <dl class="gloss">
+      <div><dt>ARMY</dt><dd>The name for BTS fans.</dd></div>
+      <div><dt>Borahae (보라해)</dt><dd>"I purple you": purple is the rainbow's last colour, so it means "I'll love and trust you for a long time".</dd></div>
+      <div><dt>ARMY Bomb</dt><dd>The official lightstick. It syncs by Bluetooth and the stadium controls its colours. Keep it on; don't press buttons mid-show.</dd></div>
+      <div><dt>Bias</dt><dd>A fan's favourite member. "Who's your bias?" is a great conversation starter.</dd></div>
+      <div><dt>Maknae</dt><dd>The youngest member (Jung Kook).</dd></div>
+      <div><dt>Ment</dt><dd>The talking segments between songs.</dd></div>
+      <div><dt>Fanchant</dt><dd>Lines the crowd shouts together during songs. Nobody expects you to know them.</dd></div>
+    </dl>
+    <h3 class="g3">The one chant worth learning</h3>
+    <div class="card"><p style="margin:0">The crowd shouts the members' full Korean names in order:</p><p class="chant">Kim Namjoon! Kim Seokjin! Min Yoongi! Jung Hoseok! Park Jimin! Kim Taehyung! Jeon Jungkook! BTS!</p><p class="small" style="margin:0">The real names of RM, Jin, SUGA, j-hope, Jimin, V and Jung Kook.</p></div>
+    <h3 class="g3">How to have a great night</h3>
+    <div class="card"><ul class="ul">
+      <li><b>Listen to six songs on the way:</b> "Dynamite", "Butter", "FAKE LOVE", "IDOL", "MIC Drop" and "SWIM", the new single.</li>
+      <li><b>Expect it to get emotional.</b> Tears in the stands are normal.</li>
+      <li><b>Be the logistics hero:</b> carry the poncho, know the train home, keep the squad card handy.</li>
+      <li><b>Film a little, watch a lot.</b> Raised phones block the people behind you.</li>
+      <li><b>Stay to the end</b> for the biggest singalongs and goodbye speeches.</li></ul></div>
+  </div>
+
+  <div class="sec" id="outfits">
+    <h2>Outfit lookbook</h2>
+    <p class="lead">The ARIRANG era's colours are crimson, black and off-white with a little indigo, and ARMY purple always works. Then check the comfort rules: it'll be around 30°C, humid, maybe wet, and you'll be on your feet for hours.</p>
+    <div class="lb" id="lb"></div>
+    <p class="small">Illustrations are outfit ideas, not real products.</p>
+    <h3 class="g3">Comfort rules</h3>
+    <div class="rules8">
+      <div class="card"><b>👟 Comfortable shoes</b><p>Long walk from the LRT, queues, hours on your feet. Broken-in sneakers; no heels or brand-new shoes.</p></div>
+      <div class="card"><b>💧 Shoes that can get wet</b><p>If rain is forecast, sneakers you don't mind soaking or strapped sandals with grip. Spare socks.</p></div>
+      <div class="card"><b>🌡️ Breathable fabrics</b><p>Cotton, linen, loose cuts. Leather and thick knits are miserable in KL humidity.</p></div>
+      <div class="card"><b>🧥 A layer for the cold train</b><p>Trains and malls are heavily air-conditioned. A thin overshirt to tie round your waist.</p></div>
+      <div class="card"><b>👜 Small bag only</b><p>Crossbody or sling, about A4 or smaller, worn in front. Backpacks likely turned away.</p></div>
+      <div class="card"><b>👀 Think of the row behind</b><p>No tall hats, big bows or huge headbands.</p></div>
+      <div class="card"><b>🌧️ Clear poncho on top</b><p>Only transparent or disposable raincoats were allowed last time, and clear shows off your outfit.</p></div>
+      <div class="card"><b>🧴 Makeup that survives</b><p>Waterproof or sweat-proof makeup, tissues and blotting paper.</p></div>
+    </div>
+  </div>
+
+  <div class="sec" id="passport">
+    <h2>Your ARMY passport</h2>
+    <p class="lead">ARMY are flying in from everywhere. Make your passport, save it as an image, or turn it into your fan sign so the members can see where you came from.</p>
+    <div class="pp">
+      <form class="card" id="ppForm">
+        <label for="pp_c" style="margin-top:0">I'm coming from</label><select id="pp_c"></select>
+        <div id="pp_otherW" hidden><label for="pp_other">Your country</label><input id="pp_other" maxlength="30" placeholder="Type your country"></div>
+        <label for="pp_city">City (optional)</label><input id="pp_city" maxlength="30" placeholder="e.g. Penang, Manila, Mumbai">
+        <label for="pp_name">Name or nickname</label><input id="pp_name" maxlength="24" placeholder="How ARMY should know you">
+        <label for="pp_bias">Bias</label><select id="pp_bias"><option value="">OT7 (all of them)</option><option>RM</option><option>Jin</option><option>SUGA</option><option>j-hope</option><option>Jimin</option><option>V</option><option>Jung Kook</option></select>
+        <label for="pp_since">ARMY since</label><select id="pp_since"></select>
+        <p class="small" style="margin:12px 0 0">Saved only on this phone.</p>
+      </form>
+      <div class="out">
+        <div class="ppcard" id="ppCard" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn pri" id="ppSave"><svg class="ic"><use href="#i-down"/></svg>Save image</button><button type="button" class="btn" id="ppSign"><svg class="ic"><use href="#i-sign"/></svg>Use on fan sign</button><button type="button" class="btn" id="ppCopy"><svg class="ic"><use href="#i-copy"/></svg>Copy text</button></div>
+        <p class="small" id="ppMsg" style="margin-top:8px">Tip: share with #BTSinKL.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="sign">
+    <h2>Fan sign mode</h2>
+    <p class="lead">The stage is in the round, so the members look every way. Turn your phone into a glowing sign, with screen brightness all the way up.</p>
+    <div class="card">
+      <label for="signTxt" style="margin-top:0">Your message</label>
+      <input id="signTxt" maxlength="40" value="BORAHAE 💜 from KL">
+      <div class="sw" id="sw" role="group" aria-label="Sign colour"></div>
+      <label class="chk"><input type="checkbox" id="pulse"> <span id="pulseLbl">Pulse slowly</span></label>
+      <div class="prev" id="prev" role="img" aria-label="Preview of your fan sign"></div>
+      <p class="small" style="text-align:center;margin:8px 0 0">Turn your phone sideways in full screen for the biggest letters.</p>
+      <div class="row"><button class="btn pri" type="button" id="goSign"><svg class="ic"><use href="#i-sign"/></svg>Show full screen</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MY PLAN ================= -->
+<style>
+.myseatF{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.myseatF{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prog{height:10px;border-radius:99px;background:var(--lav);overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--pink));transition:width .3s}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.list input{width:24px;height:24px;min-height:0;accent-color:var(--vio);flex:none}
+.list label{margin:0;color:var(--ink);font-size:16px;flex:1;cursor:pointer}
+.list .why{display:block;font-size:13px;color:var(--mute)}
+.list li.done label{text-decoration:line-through;opacity:.6}
+.list .x{min-height:36px;padding:4px 10px;font-size:13px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.addrow{display:flex;gap:8px;margin-top:12px}.addrow input{flex:1}
+.sq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}
+.sqcard{margin-top:14px;border-radius:22px;padding:20px;color:#f7f1ff;background:linear-gradient(155deg,#3b1470,#1e0838);position:relative;overflow:hidden}
+[data-mode=arirang] .sqcard{background:linear-gradient(155deg,#1b1414,#0b0909)}
+.sqcard::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:#ff8cbb33}
+.sqcard h3{font:600 22px Fraunces,Georgia,serif;margin-bottom:12px}
+.sqcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px}
+.sqcard dt{color:#d9c8f6;font-size:14px}.sqcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+[data-mode=arirang] .sqcard dt{color:#d8cfc3}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--okbg);color:var(--ok);font-size:14px}
+.privacy .ic{width:20px;height:20px}
+.privacy[hidden]{display:none}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.srcs li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.srcs small{display:block;color:var(--mute)}
+footer{padding:20px max(4.5vw,16px) 10px;text-align:center;max-width:1040px;margin:0 auto}
+.site-foot{margin-top:18px}
+.site-foot::before{content:"";display:block;height:2px;margin:0 0 18px;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 16px)}
+</style>
+<section class="view" id="v-plan" data-view="plan" aria-label="My Plan" hidden>
+  <nav class="chips" aria-label="My Plan sections"><div><button type="button" data-sub="myseat">My seat</button><button type="button" data-sub="leave">Leave-by</button><button type="button" data-sub="pack">Checklists</button><button type="button" data-sub="squad">Squad card</button><button type="button" data-sub="install">Install</button><button type="button" data-sub="sources">Sources</button></div></nav>
+
+  <div class="sec" id="myseat">
+    <h2>My seat</h2>
+    <p class="lead">Save it once; it shows on your Home ticket. Everything in My Plan is stored only on this phone.</p>
+    <p class="privacy" id="storeWarn" hidden style="background:var(--warnbg);color:var(--warn)"><svg class="ic"><use href="#i-info"/></svg><span>This browser isn't letting the kit save anything (private mode or storage blocked). Your entries will be lost when you close it.</span></p>
+    <div class="card">
+      <div class="myseatF">
+        <div><label for="ms_sec" style="margin-top:0">Section</label><input id="ms_sec" maxlength="8" placeholder="302"></div>
+        <div><label for="ms_row" style="margin-top:0">Row</label><input id="ms_row" maxlength="4" placeholder="H"></div>
+        <div><label for="ms_seat" style="margin-top:0">Seat(s)</label><input id="ms_seat" maxlength="12" placeholder="29–32"></div>
+        <div><label for="ms_gate" style="margin-top:0">Gate</label><input id="ms_gate" maxlength="3" placeholder="B"></div>
+      </div>
+      <div class="res" id="msRes" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="sec" id="leave">
+    <h2>When should I leave?</h2>
+    <div class="card plan">
+      <div><b>Your travel time to Bukit Jalil</b><div class="opts" id="ttOpts" role="group" aria-label="Travel time"></div></div>
+      <div><b>Arrive how early before 7:30 PM?</b><div class="opts" id="earlyOpts" role="group" aria-label="Arrive early"></div></div>
+      <div class="leaveout" id="leaveOut" aria-live="polite"></div>
+      <p class="small" style="margin:0">Includes a 20-minute buffer for crowded trains. <span class="st st-est">Estimate</span> Gates at other ARIRANG stops opened 3–4 hours before showtime; at The Weeknd's KL show, 3¾ hours.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="pack">
+    <h2>Checklists</h2>
+    <div class="subtabs" role="tablist" aria-label="Checklists">
+      <button type="button" role="tab" id="pl-travel" aria-selected="true" aria-controls="pk">Before you travel</button>
+      <button type="button" role="tab" id="pl-day" aria-selected="false" aria-controls="pk">Concert day bag</button>
+    </div>
+    <div class="card" id="pk" role="tabpanel">
+      <div class="small" id="progTxt">0 done</div>
+      <div class="prog"><i id="progBar"></i></div>
+      <ul class="list" id="list"></ul>
+      <form class="addrow" id="addForm"><input id="addIn" placeholder="Add your own item" aria-label="Add your own item" maxlength="60"><button class="btn pri" type="submit">Add</button></form>
+      <div class="row"><button type="button" class="btn" id="resetList">Untick this list</button></div>
+    </div>
+  </div>
+
+  <div class="sec" id="squad">
+    <h2>Squad card</h2>
+    <p class="lead">Fill it in with your group before you go in, then screenshot or copy it. If phones lose signal, everyone still knows where to meet.</p>
+    <div class="privacy" style="margin:0 0 12px"><svg class="ic"><use href="#i-shield"/></svg><span><b>Stays on this phone.</b> Nothing here is uploaded. Don't enter anything you wouldn't want saved on this device, especially on a shared phone.</span></div>
+    <form class="card" id="sqForm"><div class="sq">
+      <div><label for="sq_names" style="margin-top:0">Who's in the squad</label><input id="sq_names" placeholder="Aina, Joy, Mei"></div>
+      <div><label for="sq_seat">Seats / sections</label><input id="sq_seat" placeholder="Section and row for each of you"></div>
+      <div><label for="sq_meet">Meet before the show</label><input id="sq_meet" placeholder="e.g. Bukit Jalil LRT exit, 4 PM"></div>
+      <div><label for="sq_lost">If we lose each other</label><input id="sq_lost" placeholder="A fixed landmark you all know"></div>
+      <div><label for="sq_after">Meet after the show</label><input id="sq_after" placeholder="Wait there until 11:30 PM"></div>
+      <div><label for="sq_stay">Where we're staying</label><input id="sq_stay" placeholder="Hotel name and area"></div>
+      <div><label for="sq_ice">Emergency contact (outside)</label><input id="sq_ice" placeholder="Name and phone number"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="sqIce"> Show the emergency contact on the card and in copied text</label>
+    </form>
+    <div class="sqcard" id="sqCard" aria-live="polite"></div>
+    <div class="row"><button class="btn pri" type="button" id="sqCopy"><svg class="ic"><use href="#i-copy"/></svg>Copy for group chat</button><button class="btn" type="button" id="sqClear">Clear</button></div>
+    <p class="small" id="sqMsg"></p>
+    <div class="privacy"><svg class="ic"><use href="#i-shield"/></svg><span>Saved only on this phone, never uploaded. The emergency contact stays hidden unless you tick the box. Only share it in private chats.</span></div>
+  </div>
+
+  <div class="sec" id="install">
+    <h2>Install on your phone</h2>
+    <div class="card" id="installCard">
+      <p id="installState" class="small">Checking…</p>
+      <ul class="ul">
+        <li><b>iPhone (Safari):</b> tap Share, then <b>Add to Home Screen</b>.</li>
+        <li><b>Android (Chrome):</b> tap ⋮, then <b>Add to Home screen</b> or <b>Install app</b>.</li>
+        <li>Open the kit once while you have signal before going to the stadium.</li></ul>
+      <div class="row"><button type="button" class="btn pri" id="installBtn" hidden><svg class="ic"><use href="#i-down"/></svg>Install app</button></div>
+    </div>
+  </div>
+
+  <div class="sec" id="sources">
+    <h2>Sources &amp; updates</h2>
+    <p class="small" style="margin:0 0 8px">On the Vercel-hosted site, anonymous visit and speed statistics are collected with Vercel Web Analytics and Speed Insights (no cookies, no personal details). Nothing you type in the kit is sent.</p>
+    <p class="lead">Last full check: <b id="last-updated">6 Dec 2026</b>. When official BTS information is published, it replaces anything marked "Last concert here".</p>
+    <ul class="srcs" id="srcList"></ul>
+  </div>
+</section>
+  <footer class="small site-foot"><span style="display:block;font:600 16px/1.4 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:4px">Made with 💜 by Munmun from India 🇮🇳</span>© 2026 Munmun · ARMYVERSE – KL Concert Edition, fan-made for ARMY. Unofficial and not linked to BTS, BIGHIT MUSIC, HYBE, Live Nation, GoLive Asia or Rapid KL. Always follow official announcements.</footer>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="#home" data-tab="home" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+  <a href="#concert" data-tab="concert"><svg class="ic"><use href="#i-ticket"/></svg>Concert</a>
+  <a href="#explore" data-tab="explore"><svg class="ic"><use href="#i-map"/></svg>Explore KL</a>
+  <a href="#army" data-tab="army"><svg class="ic"><use href="#i-heart"/></svg>ARMY</a>
+  <a href="#plan" data-tab="plan"><svg class="ic"><use href="#i-list"/></svg>My Plan</a>
+</nav>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:150;display:none;background:#0008;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{width:min(560px,100%);max-height:88vh;max-height:88dvh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{display:flex;align-items:center;gap:8px}
+.big999{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#fde4e6;color:#8f1622;text-decoration:none;margin:10px 0}
+.big999 b{font:600 40px/1 Fraunces,Georgia,serif}
+.sheet ul{margin:6px 0 0}
+</style>
+<div id="stage" role="dialog" aria-modal="true" aria-label="Fan sign. Tap to close"><button type="button" id="stageX" aria-label="Close fan sign">✕</button><span id="stageTxt"></span><small>Tap anywhere to close</small></div>
+<div class="sheet" id="sosSheet" role="dialog" aria-modal="true" aria-labelledby="sosTitle">
+  <div class="in" tabindex="-1">
+    <div class="hd"><h2 id="sosTitle">Emergency help</h2><button type="button" class="btn" id="sosClose">Close</button></div>
+    <a class="big999" href="tel:999"><b>999</b><span><b style="font:inherit;font-weight:700;display:block">Police &amp; ambulance</b>Malaysia. From a mobile you can also dial 112.</span></a>
+    <div class="card" style="margin-top:10px"><h3>Inside the stadium</h3><ul class="ul"><li>Tell the nearest steward or usher. They can call the venue's first-aid team.</li><li>Feeling faint from heat? Sit down, drink water, and ask for help early.</li></ul></div>
+    <div class="card" style="margin-top:10px"><h3>Lost your friends or phone</h3><ul class="ul"><li>Go to your squad's "if we lose each other" spot and wait there.</li><li>Borrow a phone to call someone outside the stadium.</li></ul>
+      <p class="small" id="sosLost" style="margin:8px 0 0"></p></div>
+    <div class="card" style="margin-top:10px"><h3>Nearest hospital</h3><p style="margin:0">Columbia Asia Hospital Bukit Jalil, a private hospital with a 24-hour emergency department, roughly 600 m from the stadium. <span class="st st-unv">To be verified</span></p>
+      <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Columbia+Asia+Hospital+Bukit+Jalil" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Open in Maps</a></div></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- storage (keys kept from earlier versions: kl26_*) ---------- */
+let storeOK=true;try{localStorage.setItem('kl26__t','1');localStorage.removeItem('kl26__t')}catch(e){storeOK=false}
+const store={get(k,d){try{const v=localStorage.getItem('kl26_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kl26_'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const gmaps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+
+/* ---------- routing ---------- */
+const VIEWS=['home','concert','explore','army','plan'];
+const tabs=[...document.querySelectorAll('.tabbar a')];
+let curView='home';
+function show(v,sub){
+  if(!VIEWS.includes(v))v='home';
+  curView=v;
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
+  tabs.forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='army')requestAnimationFrame(prev);
+  if(sub){const el=$(sub);if(el){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));markChip(v,sub);return}}
+  window.scrollTo(0,0);markChip(v,null);
+  if(v==='home')renderReady();
+  if(v==='army')requestAnimationFrame(()=>{prev();ppFit()});
+}
+function go(v,sub){if(location.hash!=='#'+v){pendingSub=sub;location.hash=v}else show(v,sub)}
+let pendingSub=null;
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);show(v,pendingSub);pendingSub=null});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();const[v,s]=g.dataset.go.split(':');go(v,s);return}
+  const c=e.target.closest('.chips [data-sub]');
+  if(c){const el=$(c.dataset.sub);if(el)el.scrollIntoView({block:'start'});markChip(curView,c.dataset.sub);return}
+  if(e.target.closest('[data-sos]')){openSos()}
+});
+function markChip(v,sub){const nav=document.querySelector(`#v-${v} .chips`);if(!nav)return;nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sub===sub))}
+
+/* ---------- countdown ---------- */
+let night=store.get('night',12);
+const nbtns=[...document.querySelectorAll('.seg button')];
+function setNight(n){night=n;store.set('night',n);nbtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n==n)));$('tkDate').textContent=n===12?'Sat 12 Dec':'Sun 13 Dec';$('cdl').textContent=`Until showtime · ${n===12?'Sat':'Sun'} ${n} Dec, 7:30 PM MYT`;tick();leave();renderSq();renderPP()}
+nbtns.forEach(b=>b.addEventListener('click',()=>setNight(+b.dataset.n)));
+function showTime(){return new Date(Date.UTC(2026,11,night,11,30))} // 7:30 PM MYT
+function tick(){
+  const ms=showTime()-Date.now();const el=$('cd');
+  if(ms<=0){const after=Date.now()-showTime();el.className='cdmsg';el.textContent=after<5*3600e3?"It's showtime. Enjoy it, ARMY! 💜":'What a night. Get home safe 💜';return}
+  el.className='cd';const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  el.innerHTML=[[d,'days'],[h,'hours'],[m,'mins'],[s,'secs']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+}
+setInterval(tick,1000);
+
+/* ---------- ARIRANG mode ---------- */
+const sw=$('modeSw');
+function setMode(on){if(on)document.documentElement.dataset.mode='arirang';else delete document.documentElement.dataset.mode;sw.setAttribute('aria-checked',String(on));store.set('arirang',on);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=on?'#151111':'#3b1470'}
+sw.addEventListener('click',()=>setMode(sw.getAttribute('aria-checked')!=='true'));
+
+/* ---------- emergency sheet ---------- */
+const sos=$('sosSheet');let sosFrom=null;
+function trap(on){['main','.tabbar','.top'].forEach(q=>{const el=document.querySelector(q);if(el){if(on)el.setAttribute('inert','');else el.removeAttribute('inert')}})}
+function openSos(){sosFrom=document.activeElement;trap(true);const sq=store.get('squad',{});$('sosLost').textContent=sq.lost?'Your squad\'s spot: '+sq.lost:'Tip: set an "if we lose each other" spot in My Plan → Squad card.';sos.classList.add('on');$('sosClose').focus()}
+function closeSos(){if(!sos.classList.contains('on'))return;trap(false);sos.classList.remove('on');if(sosFrom&&sosFrom.focus)sosFrom.focus()}
+$('sosBtn').addEventListener('click',openSos);$('sosClose').addEventListener('click',closeSos);
+sos.addEventListener('click',e=>{if(e.target===sos)closeSos()});
+sos.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...sos.querySelectorAll('a,button')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+
+/* ---------- getting there ---------- */
+const gtTabs=[...document.querySelectorAll('#travel [role=tab]')];
+function gtShow(id){if(!$(id))id='gt-route';gtTabs.forEach(b=>{const on=b.id===id;b.setAttribute('aria-selected',String(on));$(b.getAttribute('aria-controls')).hidden=!on});store.set('gtab',id)}
+gtTabs.forEach(b=>b.addEventListener('click',()=>gtShow(b.id)));
+const ROUTES={
+ city:{v:'off',s:[['train','Board the <b>LRT Sri Petaling Line</b> at Masjid Jamek, Plaza Rakyat or Hang Tuah (nearest Bukit Bintang).','LRT Hang Tuah station'],['train','Ride straight to <b>Bukit Jalil (SP17)</b>. No changes.','LRT Bukit Jalil station'],['walk','Walk 5–8 minutes to the stadium. Gate B is the closest gate to the station.','TM Stadium Nasional Bukit Jalil']]},
+ sentral:{v:'off',s:[['train','Take the <b>Kelana Jaya Line</b> to Masjid Jamek and change to the <b>Sri Petaling Line</b>.','Masjid Jamek LRT station'],['train','Or take the <b>KLIA Transit</b> or KTM Komuter to <b>Bandar Tasik Selatan</b>, then the LRT two stops to Bukit Jalil.','Bandar Tasik Selatan station'],['walk','Walk 5–8 minutes from Bukit Jalil station to the stadium.','TM Stadium Nasional Bukit Jalil']]},
+ klcc:{v:'unv',n:'Line works have changed services on this side since June. Check the PULSE app before you travel.',s:[['train','Take the LRT to <b>Chan Sow Lin</b>, where Ampang Line trains currently end.','Chan Sow Lin LRT station'],['train','Change to the <b>Sri Petaling Line</b> towards Putra Heights and ride to <b>Bukit Jalil (SP17)</b>.','LRT Bukit Jalil station'],['walk','Walk 5–8 minutes to the stadium.','TM Stadium Nasional Bukit Jalil']]},
+ mrt:{v:'off',s:[['train','Ride the MRT Putrajaya Line to <b>Sungai Besi</b>.','Sungai Besi MRT station'],['train','Change to the <b>LRT Sri Petaling Line</b> towards Putra Heights and ride to <b>Bukit Jalil</b>.','LRT Bukit Jalil station'],['walk','Walk 5–8 minutes to the stadium.','TM Stadium Nasional Bukit Jalil']]},
+ airport:{v:'off',s:[['train','Take the <b>KLIA Transit</b> (not the Ekspres) to <b>Bandar Tasik Selatan</b>. Airport trains accept contactless bank cards.','Bandar Tasik Selatan station'],['train',"Buy a Touch 'n Go card or token there, and take the LRT Sri Petaling Line two stops to <b>Bukit Jalil</b>.",'LRT Bukit Jalil station'],['info','Drop your suitcase at your hotel first: there\'s no luggage storage for suitcases at the stadium.',null]]},
+ sg:{v:'unv',n:'Coach and train details vary by operator; check your booking.',s:[['car','Many coaches from Singapore end at <b>TBS (Bandar Tasik Selatan)</b>. ETS trains from JB Sentral run to KL Sentral.','Terminal Bersepadu Selatan'],['train','From TBS, take the LRT Sri Petaling Line two stops to <b>Bukit Jalil</b>. From KL Sentral, follow the KL Sentral route.','LRT Bukit Jalil station'],['info','Drop luggage at your hotel first, and fill in the free MDAC arrival card on the official Immigration website before you travel.',null]]},
+ grab:{v:'past',s:[['car','Set your drop-off to <b>Endah Parade</b> mall in Sri Petaling, the e-hailing hub at the last concert here.','Endah Parade Sri Petaling'],['walk','Walk about 15 minutes to the stadium with the crowd and marshals.','TM Stadium Nasional Bukit Jalil'],['info','Drivers can\'t stop on Jalan Merah Caga or Jalan Barat. See the Grab &amp; taxi tab for the way home.',null]]},
+ car:{v:'past',s:[['car','Better: park at an LRT or MRT station car park (Park &amp; Ride) and take the train in. Check spaces in the PULSE app.',null],['car','Driving in? At the last concert, roads inside KL Sports City closed from the morning and bays ran out early.','KL Sports City Bukit Jalil'],['info','Avoid Jalan Merah Caga and Jalan Barat. See the Driving tab.',null]]}};
+const STL={off:'<span class="st st-off">Officially confirmed</span>',unv:'<span class="st st-unv">To be verified</span>',past:'<span class="st st-past">Historical guidance</span>'};
+const MODEI={train:'train',walk:'walk',car:'car',info:'info'};const MODEL={train:'Train',walk:'Walk',car:'Road',info:'Good to know'};
+function renderRoute(){const v=$('from').value;store.set('from',v);const r=ROUTES[v];
+  $('routeNote').innerHTML=STL[r.v]+(r.n?`<p class="small" style="margin:6px 0 0">${r.n}</p>`:'');
+  $('routeSteps').innerHTML=r.s.map(([m,t,q],i)=>`<li><span class="num">${icon(MODEI[m])}</span><span><span class="ml">Step ${i+1} · ${MODEL[m]}</span>${t}</span>${q?`<a class="mlink" href="${gmaps(q)}" target="_blank" rel="noopener">${icon('pin')}Open in Maps</a>`:'<span></span>'}</li>`).join('')}
+$('from').addEventListener('change',renderRoute);
+{const f=store.get('from',null);if(f&&ROUTES[f])$('from').value=f}
+const PINS=[
+ {id:'lrt',x:150,y:44,c:'#e6007e',l:'LRT',t:'LRT Bukit Jalil station (SP17)',d:"On the Sri Petaling Line, a 5–8 minute walk from the stadium. It has a lift. Expect big queues after the show. Pay with Touch 'n Go or a token.",q:'LRT Bukit Jalil station',s:'off'},
+ {id:'grab',x:310,y:20,c:'#1f8a5b',l:'G',t:'Endah Parade e-hailing hub',d:"The Grab drop-off and pick-up point at the last concert here, about 15 minutes' walk north. Its exact spot around the mall wasn't published.",q:'Endah Parade Sri Petaling',s:'past'},
+ {id:'a',x:126,y:128,c:'#5b1fa8',l:'A',t:'Gate A (north-west)',d:'Your gate is printed on your e-ticket. Bag storage counter 1 served Gates A and B last time.',s:'past'},
+ {id:'b',x:180,y:111,c:'#5b1fa8',l:'B',t:'Gate B (north)',d:'The closest gate to the LRT station. Bag storage counter 1 served Gates A and B last time.',s:'past'},
+ {id:'c',x:256,y:175,c:'#5b1fa8',l:'C',t:'Gate C (east)',d:'Faces Unifi Arena. Bag storage counter 2 served Gate C last time.',s:'past'},
+ {id:'d',x:180,y:239,c:'#5b1fa8',l:'D',t:'Gate D (south)',d:'On the south side. Check your e-ticket for your gate.',s:'unv'},
+ {id:'e',x:126,y:222,c:'#5b1fa8',l:'E',t:'Gate E (south-west)',d:'Bag storage counter 3 served Gates E and F last time.',s:'past'},
+ {id:'f',x:92,y:110,c:'#5b1fa8',l:'F',t:'Gate F (outside Gate A)',d:'Used for floor tickets at past shows. Position approximate; BTS floor gate not announced.',s:'unv'},
+ {id:'arena',x:310,y:196,c:'#2b3a67',l:'M',t:'Unifi Arena area',d:"At the last concert, merch was sold outside Unifi Arena and in car park C from noon, card only. BTS merch details aren't announced.",q:'Unifi Arena Bukit Jalil',s:'past'},
+ {id:'pav',x:26,y:176,c:'#2b3a67',l:'P',t:'Pavilion Bukit Jalil mall',d:'A large mall about 2 km west, with paid parking and food. Check its rates before relying on it.',q:'Pavilion Bukit Jalil',s:'unv'},
+ {id:'mranti',x:180,y:290,c:'#2b3a67',l:'P',t:'MRANTI Park parking',d:"A private car park suggested at the last concert, about a 15-minute walk away. Rates weren't published.",q:'MRANTI Park Bukit Jalil',s:'past'},
+ {id:'hosp',x:44,y:104,c:'#c8102e',l:'+',t:'Columbia Asia Hospital Bukit Jalil',d:'A private hospital with a 24-hour emergency department. In an emergency, call 999 (or 112 from a mobile).',q:'Columbia Asia Hospital Bukit Jalil',s:'unv'}];
+const PST={off:'<span class="st st-off">Officially confirmed</span>',past:'<span class="st st-past">Historical guidance</span>',unv:'<span class="st st-unv">To be verified</span>'};
+let pinSel=store.get('pin','b');
+function renderPins(){
+  $('pins').innerHTML=PINS.map(p=>`<g class="pin${p.id===pinSel?' on':''}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.t)}" transform="translate(${p.x} ${p.y})"><circle r="22" fill="transparent" stroke="none"/><circle r="${p.id===pinSel?17:14}" fill="${p.c}"/><text text-anchor="middle" y="4">${p.l}</text></g>`).join('');
+  const p=PINS.find(q=>q.id===pinSel)||PINS[0];
+  $('pinfo').innerHTML=`${PST[p.s]}<h3 style="margin:8px 0 6px">${p.t}</h3><p>${p.d}</p>${p.q?`<a class="btn" href="${gmaps(p.q)}" target="_blank" rel="noopener">${icon('pin')}Open in Maps</a>`:''}<p class="small" style="margin:10px 0 0">Tap any pin on the map.</p>`}
+function pickPin(e){const g=e.target.closest('.pin');if(!g)return;pinSel=g.dataset.p;store.set('pin',pinSel);renderPins();const n=document.querySelector(`.pin[data-p="${pinSel}"]`);if(n&&e.type==='keydown')n.focus()}
+$('pins').addEventListener('click',pickPin);
+$('pins').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPin(e)}});
+
+/* ---------- seats ---------- */
+const CATS=[
+ ['Soundcheck VIP','Floor A1–A7, B1–B3, C1–C7, D1–D3 (closest)'],['CAT 1','Floor: rest of blocks A–D'],
+ ['CAT 2','Level 1 sides: 111–118, 129–134, 131A'],['CAT 3','Level 1 ends: 102–109, 120–127'],
+ ['CAT 4','Level 2 sides: 208–216, 225–233'],['CAT 5','Level 2 ends: 201–206, 218–223'],
+ ['CAT 6','Level 3 sides: 301, 310–318, 327–334'],['CAT 7','Level 3 ends: 303–308, 320–325'],
+ ['CAT 8 (RV)','Level 1 corners: 101, 110, 119, 128'],['CAT 9 (RV)','Level 2 corners: 207, 217, 224, 234'],['CAT 10 (RV)','Level 3 corners: 302, 309, 319, 326']];
+$('catRows').innerHTML=CATS.map(([c,w])=>`<tr><td><b>${c}</b></td><td>${w}</td></tr>`).join('');
+const inR=(n,a,b)=>n>=a&&n<=b;
+function catFor(raw){
+  const s=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const fl=s.match(/^(?:FLOOR)?([A-D])(\d{1,2})$/);
+  if(fl){const b=fl[1],n=+fl[2];const vip={A:7,B:3,C:7,D:3}[b];return{lvl:'Floor (pitch)',cat:n<=vip?'Soundcheck VIP or CAT 1':'CAT 1',note:`Floor block ${b}, chairs on flat ground near the stage.`}}
+  const m=s.match(/^(\d{3})/);if(!m)return null;const n=+m[1];const L=Math.floor(n/100);
+  if(L<1||L>3||n%100<1||n%100>34)return null;
+  const lv=['','Level 1 (lowest tier)','Level 2 (middle tier)','Level 3 (top tier)'][L];
+  const rv={1:[101,110,119,128],2:[207,217,224,234],3:[302,309,319,326]}[L];
+  if(rv.includes(n))return{lvl:lv,cat:['','CAT 8','CAT 9','CAT 10'][L]+' (RV)',note:'Restricted view: a corner section where part of the stage may be blocked. You still see the screens and the stadium light show.'};
+  let c='';
+  if(L===1)c=(inR(n,111,118)||inR(n,129,134))?'CAT 2':(inR(n,102,109)||inR(n,120,127))?'CAT 3':'';
+  if(L===2)c=(inR(n,208,216)||inR(n,225,233))?'CAT 4':(inR(n,201,206)||inR(n,218,223))?'CAT 5':'';
+  if(L===3)c=(n===301||inR(n,310,318)||inR(n,327,334))?'CAT 6':(inR(n,303,308)||inR(n,320,325))?'CAT 7':'';
+  return{lvl:lv,cat:c||'Check your ticket',note:L===3?'High up with a full view of the stage and light show; watch the screens for close-ups.':L===2?'Middle tier: a good balance of height and distance.':'Lowest tier, closest seats to the field.'}}
+function seatHTML(sec){const r=catFor(sec);if(!r)return'<span class="small">Type a section number like 114 or 302, or a floor block like C12.</span>';return`<span class="small">Section ${esc(sec)}</span><b class="big">${r.cat}</b><span>${r.lvl}. ${r.note}</span> <span class="st st-com">Community-sourced</span>`}
+$('findForm').addEventListener('submit',e=>{e.preventDefault();const v=$('findSec').value.trim();$('findRes').innerHTML=seatHTML(v)});
+
+/* my seat */
+const MS=['sec','row','seat','gate'];const ms=store.get('seat',{});
+MS.forEach(k=>{const i=$('ms_'+k);i.value=ms[k]||'';i.addEventListener('input',()=>{ms[k]=i.value.trim();store.set('seat',ms);renderSeat()})});
+function renderSeat(){
+  const has=ms.sec;const r=has?catFor(ms.sec):null;
+  $('msRes').innerHTML=has?`<b class="big">Section ${esc(ms.sec)}${ms.row?' · Row '+esc(ms.row):''}${ms.seat?' · Seat '+esc(ms.seat):''}</b><span>${r?r.cat+' · '+r.lvl:''}${ms.gate?' · Gate '+esc(ms.gate.toUpperCase()):''}</span>`:'<span class="small">Add your section to see your level and category.</span>';
+  $('tkGate').textContent=ms.gate?ms.gate.toUpperCase():'On ticket';
+  const h=$('homeSeat');
+  h.innerHTML=has?`${icon('seat')}<span><b>Your seat: ${esc(ms.sec)}${ms.row?' · Row '+esc(ms.row):''}${ms.seat?' · '+esc(ms.seat):''}</b><span class="small">${r?esc(r.cat):''}${ms.gate?' · Gate '+esc(ms.gate.toUpperCase()):' · Gate on your e-ticket'}</span></span>`:`${icon('seat')}<span><b>Add your seat</b><span class="small">Save it once and it appears on this ticket.</span></span>`;h.insertAdjacentHTML('beforeend',icon('chev'));
+  renderReady()}
+
+/* ---------- leave-by ---------- */
+const TT=[[30,'30 min'],[45,'45 min'],[60,'1 hr'],[90,'1½ hr'],[120,'2 hr']];
+const EA=[[60,'1 hr (straight in)'],[120,'2 hr'],[180,'3 hr (merch + queues)'],[240,'4 hr']];
+let plan=store.get('plan',null);let tt=plan?plan[0]:60,early=plan?plan[1]:180;
+function optHTML(arr,cur){return arr.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')}
+function renderOpts(){$('ttOpts').innerHTML=optHTML(TT,tt);$('earlyOpts').innerHTML=optHTML(EA,early)}
+$('ttOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tt=+b.dataset.v;store.set('plan',[tt,early]);renderOpts();leave();renderReady()});
+$('earlyOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;early=+b.dataset.v;store.set('plan',[tt,early]);renderOpts();leave();renderReady()});
+const fmt=d=>d.toLocaleTimeString('en-MY',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kuala_Lumpur'});
+function leave(){const arrive=new Date(showTime()-early*6e4),gone=new Date(arrive-(tt+20)*6e4);
+  $('leaveOut').innerHTML=`<span class="small">${night===12?'Sat 12':'Sun 13'} Dec · leave by</span><b>${fmt(gone)}</b><span>to reach Bukit Jalil around ${fmt(arrive)} Malaysia time.</span>`}
+
+/* ---------- checklists ---------- */
+const BASE=[
+ ['t_flight','travel','Flights, hotel and ticket confirmations saved offline',''],
+ ['t_mdac','travel','MDAC arrival card (visitors to Malaysia)','Free on the official Immigration website, within 3 days before arrival.'],
+ ['t_golive','travel','Logged in to the GoLive Asia app','E-tickets appear there, not by email.'],
+ ['t_tng','travel',"Touch 'n Go card bought",'See Explore KL → Touch \'n Go.'],
+ ['t_popup','travel','Pop-up slot booked (optional)','The Starhill, until 14 Dec.'],
+ ['t_poncho','travel','Clear or disposable poncho bought',''],
+ ['t_outfit','travel','Outfit planned and comfy shoes chosen',''],
+ ['t_bomb','travel','ARMY Bomb paired with the app, fresh batteries',''],
+ ['t_route','travel','Route to the stadium and home planned','Concert → Getting there.'],
+ ['ticket','day','Ticket ready in the GoLive Asia app','Download or screenshot backups if allowed.'],
+ ['id','day','IC or passport','Bring the original.'],
+ ['bomb','day','ARMY Bomb + spare batteries',''],
+ ['phone','day','Phone charged to 100%',''],
+ ['power','day','Small power bank (10,000 mAh or less)','Larger ones were refused at other shows here.'],
+ ['tng','day',"Touch 'n Go card, topped up","LRT gates don't take bank cards yet."],
+ ['cash','day','Some cash in ringgit','Merch and bag storage were card-only last time.'],
+ ['bag','day','Small bag (about A4 or smaller)','No backpacks.'],
+ ['water','day','Money for drinks inside','Bottles were banned at the last show here.'],
+ ['fan','day','Neck fan instead of a handheld fan',''],
+ ['rain','day','Clear or disposable poncho','No umbrellas.'],
+ ['ears','day','Earplugs',''],
+ ['meds','day','Personal medicine + tissues/wet wipes',''],
+ ['free','day','Freebies to trade','Photocards, stickers, bracelets.']];
+let plist=store.get('plist','travel');
+const plTabs=[$('pl-travel'),$('pl-day')];
+function items(l){return BASE.filter(b=>b[1]===l).map(([id,ll,t,w])=>({id,t,w})).concat(store.get('custom',[]).filter(c=>(c.l||'day')===l))}
+function pct(l){const d=store.get('done',{});const a=items(l);return a.length?a.filter(i=>d[i.id]).length/a.length:0}
+function renderList(){
+  plTabs.forEach(b=>b.setAttribute('aria-selected',String(b.id==='pl-'+plist)));
+  $('pk').setAttribute('aria-labelledby','pl-'+plist);
+  const done=store.get('done',{});const all=items(plist);
+  $('list').innerHTML=all.map(i=>`<li class="${done[i.id]?'done':''}"><input type="checkbox" id="c_${esc(i.id)}" data-id="${esc(i.id)}" ${done[i.id]?'checked':''}><label for="c_${esc(i.id)}">${esc(i.t)}${i.w?`<span class="why">${esc(i.w)}</span>`:''}</label>${i.c?`<button type="button" class="x" data-del="${esc(i.id)}" aria-label="Remove ${esc(i.t)}">Remove</button>`:''}</li>`).join('');
+  const n=all.filter(i=>done[i.id]).length;
+  $('progTxt').textContent=n===all.length&&n?`All ${n} done. You're ready! 💜`:`${n} of ${all.length} done`;
+  $('progBar').style.width=(all.length?n/all.length*100:0)+'%';renderReady()}
+plTabs.forEach(b=>b.addEventListener('click',()=>{plist=b.id.slice(3);store.set('plist',plist);renderList()}));
+$('list').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const d=store.get('done',{});d[id]=e.target.checked;store.set('done',d);renderList()});
+$('list').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;store.set('custom',store.get('custom',[]).filter(c=>c.id!==id));renderList()});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const t=$('addIn').value.trim();if(!t)return;const c=store.get('custom',[]);c.push({id:'u'+Date.now(),t,w:'',c:1,l:plist});store.set('custom',c);$('addIn').value='';renderList()});
+$('resetList').addEventListener('click',()=>{const d=store.get('done',{});items(plist).forEach(i=>delete d[i.id]);store.set('done',d);renderList()});
+
+/* ---------- squad card ---------- */
+const F=[['names','Squad'],['seat','Seats'],['meet','Meet before'],['lost','If lost'],['after','Meet after'],['stay','Staying at'],['ice','Emergency contact']];
+const sq=store.get('squad',{});let sqIce=store.get('sqIce',false);$('sqIce').checked=sqIce;
+F.forEach(([k])=>{const i=$('sq_'+k);i.value=sq[k]||'';i.addEventListener('input',()=>{sq[k]=i.value;store.set('squad',sq);renderSq();renderReady()})});
+$('sqIce').addEventListener('change',()=>{sqIce=$('sqIce').checked;store.set('sqIce',sqIce);renderSq()});
+const sqFields=()=>F.filter(([k])=>k!=='ice'||sqIce);
+function renderSq(){$('sqCard').innerHTML=`<h3>Our BTS KL plan · ${night} Dec</h3><dl>${sqFields().map(([k,l])=>`<dt>${l}</dt><dd>${sq[k]?esc(sq[k]):'—'}</dd>`).join('')}</dl>`}
+$('sqCopy').addEventListener('click',async()=>{const txt=`💜 Our BTS KL plan (${night} Dec)\n`+sqFields().map(([k,l])=>`${l}: ${sq[k]||'-'}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('sqMsg').textContent='Copied. Paste it into your group chat.'}catch(e){$('sqMsg').textContent="Copying isn't allowed here. Take a screenshot of the card instead."}});
+$('sqClear').addEventListener('click',()=>{F.forEach(([k])=>{sq[k]='';$('sq_'+k).value=''});store.set('squad',sq);renderSq();renderReady()});
+
+/* ---------- readiness ---------- */
+function renderReady(){
+  const t=pct('travel'),d=pct('day'),s=!!ms.sec,p=!!store.get('plan',null),q=!!(sq.meet&&sq.lost&&sq.after);
+  const score=Math.round((t+d+(s?1:0)+(p?1:0)+(q?1:0))/5*100);
+  $('ring').style.setProperty('--p',score);$('ringTxt').textContent=score+'%';
+  const row=(ok,txt,goTo)=>`<li><button type="button" data-go="${goTo}">${ok?`<svg class="ic d"><use href="#i-check"/></svg>`:`<svg class="ic n"><use href="#i-chev"/></svg>`}<span>${txt}</span></button></li>`;
+  const steps=[[s,'Save your seat','plan:myseat'],[p,'Set your leave-by time','plan:leave'],[t===1,'Finish your travel checklist','plan:pack'],[q,'Agree squad meeting points','plan:squad'],[d===1,'Pack your concert-day bag','plan:pack']];
+  const nx=steps.find(x=>!x[0]);const nb=$('nextStep');
+  if(nx){nb.dataset.go=nx[2];nb.innerHTML=`${icon('chev')}<span>Next step: <b>${nx[1]}</b></span><span class="small">${score}% ready</span>`}else{delete nb.dataset.go;nb.innerHTML=`${icon('check')}<span><b>You're concert-ready.</b> See you at Bukit Jalil 💜</span>`}
+  $('todo').innerHTML=row(t===1,`Travel checklist (${Math.round(t*100)}%)`,'plan:pack')+row(d===1,`Concert-day bag (${Math.round(d*100)}%)`,'plan:pack')+row(s,'Seat saved','plan:myseat')+row(p,'Leave-by time set','plan:leave')+row(q,'Squad meeting points','plan:squad')}
+
+/* ---------- members, places, sources ---------- */
+const MEM=[['R','#2b3a67','RM','Leader · rapper','Speaks fluent English and does most of the talking to international crowds.','<path d="M5 19C5 9 11 5 20 4c0 9-4 15-14 15M5 19l8-8"/>'],
+ ['J','#c8102e','Jin','Oldest · vocalist','The comedian of the group. Expect jokes during ments.','<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'],
+ ['S','#151111','SUGA','Rapper · producer','Writes and produces a lot of their music. Also releases solo work as Agust D.','<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'],
+ ['H','#d9771a','j-hope','Rapper · lead dancer',"The group's dance powerhouse and energy source.",'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'],
+ ['J','#8a5cf0','Jimin','Vocalist · dancer','Known for a high, soft voice and contemporary-dance moves.','<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>'],
+ ['V','#5b1fa8','V','Vocalist','Deep voice. He coined "Borahae", the purple phrase you\'ll see everywhere.','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'],
+ ['JK','#1f6f5c','Jung Kook','Youngest · main vocalist','The "golden maknae": good at singing, dancing and almost everything else.','<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>']];
+$('mem').innerHTML=MEM.map(([i,c,n,r,d,p])=>`<div class="card"><div class="bdg" style="background:${c}">${i}<svg viewBox="0 0 24 24" style="color:${c};stroke:${c}" aria-hidden="true">${p}</svg></div><div><b>${n}</b><span class="role">${r}</span><p>${d}</p><a href="https://ibighit.com/en/bts/profile/" target="_blank" rel="noopener">Official profile &amp; photos ↗</a></div></div>`).join('');
+const PLACES=[['ticket','TM Stadium Nasional','The concert venue','TM Stadium Nasional Bukit Jalil'],['train','LRT Bukit Jalil (SP17)','Nearest station, 5–8 min walk','LRT Bukit Jalil station'],['car','Endah Parade','Grab hub at the last concert','Endah Parade Sri Petaling'],['bag','The Starhill','BTS POP-UP: ARIRANG','The Starhill Kuala Lumpur'],['star','Jalan Imbi','BTSinKL LED billboard','Jalan Imbi Kuala Lumpur'],['train','Bandar Tasik Selatan (TBS)','Airport trains, coaches, LRT','Bandar Tasik Selatan station'],['train','KL Sentral','Main rail hub','KL Sentral'],['bag','Pavilion Bukit Jalil','Mall near the stadium','Pavilion Bukit Jalil'],['sos','Columbia Asia Hospital Bukit Jalil','24-hour emergency','Columbia Asia Hospital Bukit Jalil']];
+$('placeList').innerHTML=PLACES.map(([i,n,d,q])=>`<li><a href="${gmaps(q)}" target="_blank" rel="noopener"><span class="pi">${icon(i)}</span><span><b>${n}</b><small>${d}</small></span><svg class="ic go"><use href="#i-ext"/></svg></a></li>`).join('');
+const SRC=[['Live Nation Malaysia: BTS KL event page','Official · show time, recording ban, ages · checked 6 Dec 2026','https://www.livenation.my/event/bts-world-tour-arirang-in-kuala-lumpur-kuala-lumpur-tickets-edp1675786'],
+ ['Live Nation Malaysia: The Weeknd event guide','Last concert here · bags, raincoats, gates, storage, Grab hub · Oct 2026','https://www.livenation.my/theweeknd2026-kl-eventguide'],
+ ['Live Nation Malaysia: My Chemical Romance event guide','Last concert here · fans, power banks · Nov 2026','https://www.livenation.my/mcr2026-kl-eventguide'],
+ ['Malay Mail: Rapid KL payments','Official statement · Touch \'n Go or token only · 22 May 2026','https://www.malaymail.com/news/malaysia/2026/05/22/coming-soon-kls-trains-buses-to-allow-credit-cards-for-tap-in-tap-out-prasarana-says-project-in-award-stage/220862'],
+ ['BTS POP-UP booking','Official · dates, booking','https://bts-popup-booking.venue.zone/en/26/kualalumpur-2026'],
+ ['GoLive Asia','Official ticketing and seat plan','https://www.golive-asia.com/'],
+ ['setlist.fm: Bangkok, 3 Dec 2026','Setlist','https://www.setlist.fm/setlist/bts/2026/rajamangala-national-stadium-bangkok-thailand-3374646d.html'],
+ ['kpopgo: seat map and categories','Community · category positions','https://kpopgo.art/news/bts-arirang-southeast-asia-seat-map-ticket-guide'],
+ ['BTS KL seat view (fan-made)','Community · transport and venue compilation','https://bts-kl-3d.pages.dev/'],
+ ['TheSmartLocal: rainy concert at Bukit Jalil','Report · umbrellas, raincoats · Nov 2026','https://thesmartlocal.my/rainy-concert-experience/'],
+ ['MET Malaysia','Official forecasts','https://www.met.gov.my/'],
+ ['Soul Asia: Touch \'n Go for tourists','Guide · where to buy','https://soulasia.com.my/news/touch-n-go-for-tourists-where-to'],
+ ['BIGHIT MUSIC: BTS profile','Official member profiles','https://ibighit.com/en/bts/profile/']];
+$('srcList').innerHTML=SRC.map(([t,d,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t} ↗</a><small>${d}</small></li>`).join('');
+
+/* ---------- lookbook ---------- */
+const SH={
+ tee:c=>`<path d="M20 0L40 0Q50 12 60 0L80 0L100 20L88 34L80 28L80 92L20 92L20 28L12 34L0 20Z" fill="${c}"/>`,
+ jersey:(c,n)=>`<path d="M20 0L40 0Q50 12 60 0L80 0L100 20L88 34L80 28L80 92L20 92L20 28L12 34L0 20Z" fill="${c}"/><text x="50" y="66" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">${n}</text>`,
+ shirt:c=>`<path d="M22 0L40 0L50 14L60 0L78 0L100 22L100 96L86 96L84 34L82 100L18 100L16 34L14 96L0 96L0 22Z" fill="${c}"/><path d="M50 14L50 100" stroke="#0003" stroke-width="2"/>`,
+ wrap:c=>`<path d="M22 0L40 0L50 14L60 0L78 0L100 22L100 70L86 70L84 34L82 84L18 84L16 34L14 70L0 70L0 22Z" fill="${c}"/><path d="M40 0L70 60M60 0L50 14" stroke="#c8102e" stroke-width="5"/><path d="M66 54Q80 64 74 80" stroke="#c8102e" stroke-width="3" fill="none"/>`,
+ wide:c=>`<path d="M10 0L70 0L82 112L46 112L40 30L34 112L-2 112Z" fill="${c}"/><rect x="10" y="0" width="60" height="8" fill="#0002"/>`,
+ shorts:c=>`<path d="M8 0L72 0L80 52L44 52L40 18L36 52L0 52Z" fill="${c}"/><rect x="8" y="0" width="64" height="7" fill="#0002"/>`,
+ skirt:c=>`<path d="M14 0L66 0L86 76L-6 76Z" fill="${c}"/><path d="M26 6L18 76M40 6L40 76M54 6L62 76" stroke="#0002" stroke-width="2"/>`,
+ sneak:c=>`<g><path d="M0 14Q0 0 14 0L24 0Q30 9 44 11Q56 13 56 22L56 25L0 25Z" fill="${c}"/><rect x="-1" y="24" width="58" height="6" rx="3" fill="#e9e4da" stroke="#0003"/></g>`,
+ sandal:c=>`<g><rect x="0" y="18" width="54" height="10" rx="5" fill="#3a2f2a"/><path d="M8 18Q14 2 24 18M30 18Q38 4 46 18" stroke="${c}" stroke-width="5" fill="none"/></g>`,
+ bag:c=>`<path d="M8 18Q25 -10 42 18" stroke="${c}" stroke-width="3" fill="none"/><rect x="0" y="16" width="50" height="36" rx="9" fill="${c}"/><rect x="0" y="16" width="50" height="12" rx="6" fill="#0002"/>`,
+ stick:()=>`<rect x="14" y="30" width="10" height="42" rx="4" fill="#222"/><circle cx="19" cy="20" r="19" fill="#ffffffcc" stroke="#9b6bff" stroke-width="3"/><circle cx="19" cy="20" r="8" fill="#b98cff"/>`};
+const LOOKS=[
+ {n:'Crimson statement',v:'Bold ARIRANG red',bg:'#f6e9e4',p:['#c8102e','#151111','#f3eee4'],top:['tee','#c8102e'],bot:['wide','#151111'],sh:['sneak','#f3eee4'],bag:'#151111',it:['Red tee or satin shirt','Black wide-leg trousers','White sneakers','Black crossbody'],tip:"Red is the era colour, so you'll match the stage lights."},
+ {n:'Hanji & ink',v:'Modern hanbok nod',bg:'#efe9dd',p:['#f3eee4','#2b3a67','#c8102e'],top:['wrap','#f3eee4'],bot:['wide','#2b3a67'],sh:['sneak','#151111'],bag:'#c8102e',it:['Off-white wrap or tie-front top','Indigo wide trousers','Black sneakers','Small red bag'],tip:"Inspired by the tour's Korean-heritage styling. Linen keeps it cool."},
+ {n:'All-black punk',v:'The stage-costume mood',bg:'#e7e3df',p:['#151111','#3a3131','#c8102e'],top:['tee','#151111'],bot:['skirt','#2a2424'],sh:['sneak','#151111'],bag:'#c8102e',it:['Black tee or mesh-sleeve top','Lightweight black skirt or cargos','Chunky black sneakers','One red accent'],tip:"Choose thin cotton over real leather. It's 30°C."},
+ {n:'Borahae classic',v:'ARMY purple, always right',bg:'#efe6fb',p:['#9b6bff','#5a7fb5','#ffffff'],top:['tee','#9b6bff'],bot:['shorts','#5a7fb5'],sh:['sneak','#ffffff'],bag:'#5b1fa8',it:['Lavender or purple tee','Denim shorts or jeans','White sneakers','Purple hair clip or scrunchie'],tip:"Easy, comfy, and you'll spot your squad in the crowd."},
+ {n:'Bias jersey',v:'Merch moment',bg:'#ece7f6',p:['#151111','#f3eee4','#9b6bff'],top:['jersey','#151111','07'],bot:['shorts','#3c4d78'],sh:['sneak','#f3eee4'],bag:'#9b6bff',it:["Jersey or tee with your bias's name",'Denim shorts','Clean sneakers','ARMY Bomb in hand'],tip:'Buy official merch at the pop-up before the day, not in the stadium queue.'},
+ {n:'Rain-ready',v:'Monsoon-proof and still cute',bg:'#e4eef0',p:['#f3eee4','#151111','#c8102e'],top:['tee','#f3eee4'],bot:['shorts','#151111'],sh:['sandal','#c8102e'],bag:'#151111',it:['Quick-dry tee','Quick-dry shorts or skort','Strapped sandals with grip','Clear poncho on top'],tip:'Zip-lock your phone and ticket; spare socks if you wear sneakers.'},
+ {n:'The partner',v:'For husbands & plus-ones',bg:'#eeeae4',p:['#151111','#c9b99a','#9b6bff'],top:['shirt','#151111'],bot:['wide','#c9b99a'],sh:['sneak','#ffffff'],bag:'#9b6bff',it:['Black overshirt over a plain tee','Chinos or relaxed trousers','Comfortable white sneakers','One purple touch (wristband, socks)'],tip:'The purple detail earns real points. Pockets for the train cards.'}];
+function flat(L){const[tt2,tc,tn]=L.top,[bt,bc]=L.bot,[st,sc]=L.sh;const tall=bt==='wide'?250:220;
+ return `<svg class="fl" viewBox="0 0 240 ${tall}" role="img" aria-label="Flat-lay illustration of the ${L.n} outfit"><rect width="240" height="${tall}" fill="${L.bg}"/>`+
+ `<g transform="translate(14 16) rotate(-4 50 50)">${SH[tt2](tc,tn)}</g><g transform="translate(140 22) rotate(3 40 50)">${SH[bt](bc)}</g>`+
+ `<g transform="translate(18 ${tall-58})">${SH[st](sc)}</g><g transform="translate(70 ${tall-50}) scale(-1 1) translate(-56 0)">${SH[st](sc)}</g>`+
+ `<g transform="translate(${bt==='wide'?170:150} ${tall-62})">${SH.bag(L.bag)}</g>`+
+ (L.n==='Bias jersey'||L.n==='Borahae classic'?`<g transform="translate(112 ${tall-90}) rotate(20)">${SH.stick()}</g>`:'')+`</svg>`}
+$('lb').innerHTML=LOOKS.map(L=>`<article class="look">${flat(L)}<div class="tx"><h3>${L.n}</h3><p class="vibe">${L.v}</p><div class="pal">${L.p.map(c=>`<i style="background:${c}"></i>`).join('')}</div><ul>${L.it.map(i=>`<li>${i}</li>`).join('')}</ul><p class="tip">💡 ${L.tip}</p></div></article>`).join('');
+
+/* ---------- fan sign ---------- */
+const cols=[['#7b2ff7','#ffffff','Purple'],['#ff4f9a','#ffffff','Pink'],['#000000','#c9a7ff','Black with lilac text'],['#ffffff','#5b1fa8','White'],['#ffd60a','#2a0c4d','Yellow'],['#c8102e','#f3eee4','ARIRANG red']];
+let ci=store.get('col',0);if(!cols[ci])ci=0;
+function renderSw(){$('sw').innerHTML=cols.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ci}" aria-label="${c[2]}" style="background:${c[0]}"></button>`).join('')}
+$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.i;store.set('col',ci);renderSw();prev()});
+{const st=store.get('sign',null);if(st!=null)$('signTxt').value=st}
+function prev(){const t=$('signTxt').value||'💜';const[bg,fg]=cols[ci];const p=$('prev');p.textContent=t;p.style.background=bg;p.style.color=fg;fitBox(p,64,16)}
+function fitBox(el,max,min){if(!el.clientWidth)return;let f=Math.min(max,Math.round(el.clientHeight*.5)||max);el.style.fontSize=f+'px';let g=0;while(f>min&&g++<40&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){f-=2;el.style.fontSize=f+'px'}}
+addEventListener('resize',()=>prev());
+$('signTxt').addEventListener('input',()=>{store.set('sign',$('signTxt').value);prev()});
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+function motionPref(){if(rm.matches){$('pulse').checked=false;$('pulse').disabled=true;$('pulseLbl').textContent='Pulse is off because your phone is set to reduce motion'}else{$('pulse').disabled=false;$('pulseLbl').textContent='Pulse slowly'}}
+if(rm.addEventListener)rm.addEventListener('change',motionPref);
+const stage=$('stage');
+function fit(){const t=$('stageTxt');let size=Math.min(innerWidth,innerHeight)*.62;t.style.fontSize=size+'px';let g=0;while(size>28&&g++<60&&(t.scrollWidth>t.clientWidth+1||t.offsetHeight>innerHeight*.82)){size*=.92;t.style.fontSize=size+'px'}}
+$('goSign').addEventListener('click',()=>{const[bg,fg]=cols[ci];stage.style.background=bg;stage.style.color=fg;$('stageTxt').textContent=$('signTxt').value||'💜';
+  stage.classList.toggle('pulse',$('pulse').checked&&!rm.matches);stage.classList.add('on');trap(true);fit();$('stageX').focus();
+  try{const r=stage.requestFullscreen&&stage.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}});
+function closeSign(){if(!stage.classList.contains('on'))return;stage.classList.remove('on');trap(false);$('goSign').focus();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+stage.addEventListener('click',closeSign);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSign();closeSos()}});
+addEventListener('resize',()=>{if(stage.classList.contains('on'))fit()});
+
+/* ---------- passport ---------- */
+const CTRY=[['MY','🇲🇾','Malaysia'],['SG','🇸🇬','Singapore'],['ID','🇮🇩','Indonesia'],['PH','🇵🇭','Philippines'],['TH','🇹🇭','Thailand'],['VN','🇻🇳','Vietnam'],['BN','🇧🇳','Brunei'],['IN','🇮🇳','India'],['BD','🇧🇩','Bangladesh'],['PK','🇵🇰','Pakistan'],['LK','🇱🇰','Sri Lanka'],['NP','🇳🇵','Nepal'],['MM','🇲🇲','Myanmar'],['KH','🇰🇭','Cambodia'],['CN','🇨🇳','China'],['HK','🇭🇰','Hong Kong'],['TW','🇹🇼','Taiwan'],['JP','🇯🇵','Japan'],['KR','🇰🇷','South Korea'],['AU','🇦🇺','Australia'],['NZ','🇳🇿','New Zealand'],['AE','🇦🇪','UAE'],['SA','🇸🇦','Saudi Arabia'],['GB','🇬🇧','United Kingdom'],['US','🇺🇸','United States'],['CA','🇨🇦','Canada'],['BR','🇧🇷','Brazil'],['MX','🇲🇽','Mexico'],['XX','🌏','Somewhere else']];
+$('pp_c').innerHTML=CTRY.map(([k,f,n])=>`<option value="${k}">${f} ${n}</option>`).join('');
+{let o='';for(let i=2026;i>=2013;i--)o+=`<option>${i}</option>`;$('pp_since').innerHTML=o}
+const ppF=['c','other','city','name','bias','since'];
+const pp=Object.assign({c:'MY',since:'2017'},store.get('pp',{}));
+ppF.forEach(k=>{const el=$('pp_'+k);if(pp[k]!=null)el.value=pp[k];el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{pp[k]=el.value;store.set('pp',pp);renderPP();greet()})});
+function ppCountry(){const c=CTRY.find(x=>x[0]===pp.c)||CTRY[0];if(c[0]==='XX'){const o=(pp.other||'').trim();return[c[1],o||'Somewhere else']}return[c[1],c[2]]}
+function renderPP(){if(!$('ppCard'))return;$('pp_otherW').hidden=pp.c!=='XX';const[f,n]=ppCountry();const city=(pp.city||'').trim();
+  $('ppCard').innerHTML=`<p class="k">ARMY PASSPORT · BTS WORLD TOUR ARIRANG</p><div class="flag">${f}</div><div class="ctry">${esc(city?city+', '+n:n)}</div><p class="nm">${esc((pp.name||'').trim()||'ARMY')}</p><dl><dt>Bias</dt><dd>${esc(pp.bias||'OT7')}</dd><dt>ARMY since</dt><dd>${esc(pp.since||'')}</dd><dt>Destination</dt><dd>Bukit Jalil, Kuala Lumpur</dd></dl><div class="stamp"><div>ARRIVED<b>KL</b>${night}.12.2026<br>ARIRANG</div></div><div class="mrz" aria-hidden="true">${esc(mrz()[0])}<br>${esc(mrz()[1])}</div>`;requestAnimationFrame(ppFit)}
+function ppFit(){['.ctry','.nm'].forEach(q=>{const el=document.querySelector('#ppCard '+q);if(!el||!el.clientWidth)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),g=0;while(f>14&&g++<30&&el.scrollWidth>el.clientWidth+1){f-=1.5;el.style.fontSize=f+'px'}})}
+function ppNo(){const t=((pp.name||'')+(pp.city||'')+(pp.c||'')).toUpperCase();let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))%9973;return String(h).padStart(4,'0')}
+function mrz(){const clean=v=>String(v||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9 ]/g,'').trim().replace(/\s+/g,'<');const nm=clean(pp.name)||'ARMY';const[,n]=ppCountry();
+  const l1=('P<ARMY<<'+nm+'<<'+clean(n)).padEnd(44,'<').slice(0,44);const l2=('KL'+night+'122026<ARIRANG<<NO'+ppNo()+'<<OT7'+'<'.repeat(30)).slice(0,44);return[l1,l2]}
+function greet(){const nm=(pp.name||'').trim();const[f,n]=ppCountry();$('greet').textContent=nm?`Annyeong, ${nm} ${pp.c&&store.get('pp',null)?f:''} 💜`.replace(/\s+/g,' '):'Annyeong, ARMY 💜'}
+$('ppSign').addEventListener('click',()=>{const[f,n]=ppCountry();const city=(pp.city||'').trim();$('signTxt').value=`Hi from ${city||n} ${f}`.slice(0,40);store.set('sign',$('signTxt').value);prev();$('sign').scrollIntoView({block:'start'})});
+$('ppCopy').addEventListener('click',async()=>{const[f,n]=ppCountry();const city=(pp.city||'').trim();const txt=`${f} ARMY from ${city?city+', ':''}${n}${pp.name?' – '+pp.name:''}\nBias: ${pp.bias||'OT7'} · ARMY since ${pp.since}\nSee you at BTS ARIRANG in KL, ${night} Dec! 💜 #BTSinKL`;
+  try{await navigator.clipboard.writeText(txt);$('ppMsg').textContent='Copied. Paste it anywhere.'}catch(e){$('ppMsg').textContent="Copying isn't allowed here. Screenshot the card instead."}});
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+async function drawPassport(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const ar=document.documentElement.dataset.mode==='arirang';
+  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,ar?'#1b1414':'#3b1470');g.addColorStop(1,ar?'#070606':'#160628');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W,0,40,W,0,900);g.addColorStop(0,ar?'#8d1020':'#8a4fd6');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=2;for(let r=40;r<1400;r+=22){x.beginPath();x.arc(W*.85,H*1.08,r,0,Math.PI*2);x.stroke()}
+  x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=3;rr(x,50,50,W-100,H-100,48);x.stroke();
+  const fitF=(txt,w,max,min,fam)=>{let f=max;x.font=`${fam.replace('#',f)}`;while(f>min&&x.measureText(txt).width>w){f-=2;x.font=`${fam.replace('#',f)}`}return f};
+  const[f,n]=ppCountry();const city=(pp.city||'').trim();const nm=(pp.name||'').trim()||'ARMY';
+  x.fillStyle=ar?'#d8cfc3':'#d9c8f6';x.font='600 34px Outfit, sans-serif';x.fillText('ARMY PASSPORT · BTS WORLD TOUR ARIRANG',100,140);
+  x.font='200px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(f,96,400);
+  x.fillStyle='#ffffff';x.font='700 92px Fraunces, Georgia, serif';
+  const place=city?city+', '+n:n;let fs=92;while(fs>44&&x.measureText(place).width>W-200){fs-=4;x.font=`700 ${fs}px Fraunces, Georgia, serif`}x.fillText(place,100,540);
+  fitF(nm,W-200,52,28,'600 #px Outfit, sans-serif');x.fillText(nm,100,620);
+  const rows=[['Bias',pp.bias||'OT7'],['ARMY since',String(pp.since||'')],['Destination','Bukit Jalil, Kuala Lumpur'],['Night',`${night===12?'Sat':'Sun'} ${night} Dec 2026 · 7:30 PM`]];
+  rows.forEach(([k,v],i)=>{const y=720+i*84;x.fillStyle=ar?'#d8cfc3':'#d9c8f6';x.font='500 32px Outfit, sans-serif';x.fillText(k,100,y);x.fillStyle='#fff';fitF(v,W-500,42,24,'600 #px Outfit, sans-serif');x.fillText(v,400,y)});
+  x.save();x.translate(W-215,330);x.rotate(-.24);x.strokeStyle=ar?'#ff5a5f':'#ff8cbb';x.fillStyle=x.strokeStyle;x.lineWidth=8;x.beginPath();x.arc(0,0,130,0,Math.PI*2);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,110,0,Math.PI*2);x.stroke();
+  x.textAlign='center';x.font='700 26px Outfit, sans-serif';x.fillText('ARRIVED',0,-44);x.font='700 80px Outfit, sans-serif';x.fillText('KL',0,34);x.font='700 24px Outfit, sans-serif';x.fillText(`${night}.12.2026`,0,76);x.restore();
+  x.fillStyle='rgba(0,0,0,.28)';x.fillRect(52,H-250,W-104,150);
+  x.fillStyle='rgba(255,255,255,.88)';x.font='500 34px ui-monospace, Menlo, Consolas, monospace';const[m1,m2]=mrz();x.fillText(m1.slice(0,36),90,H-185);x.fillText(m2.slice(0,36),90,H-130);
+  x.fillStyle='rgba(255,255,255,.7)';x.font='500 28px Outfit, sans-serif';x.fillText('No. ARMY-KL-'+ppNo()+' · ARMYVERSE · #BTSinKL · unofficial',100,H-282);
+  return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
+$('ppSave').addEventListener('click',async()=>{
+  const msg=t=>$('ppMsg').textContent=t;msg('Making your image…');
+  let blob;try{blob=await drawPassport()}catch(e){blob=null}
+  if(!blob){msg("Couldn't make the image here. Take a screenshot of the card instead.");return}
+  const name='army-passport-kl.png';
+  try{if(window.claude&&typeof window.claude.use==='function'){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});msg('Saved. Check your downloads.');return}}}catch(e){msg("Save was cancelled or isn't allowed here. Take a screenshot instead.");return}
+  try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My ARMY passport'});msg('Shared!');return}}catch(e){if(e&&e.name==='AbortError'){msg('Share cancelled.');return}}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);msg('Downloading. If nothing happens, take a screenshot of the card.')}catch(e){msg('Take a screenshot of the card instead.')}});
+
+/* ---------- offline / install ---------- */
+const net=$('net');let swOK=false,deferred=null;
+function netState(){if(!navigator.onLine){net.hidden=false;net.className='net';net.textContent=innerWidth<480?'Offline':'Offline · saved copy'}else if(swOK){net.hidden=false;net.className='net ok';net.textContent='Offline-ready';clearTimeout(netState.t);netState.t=setTimeout(()=>{if(navigator.onLine)net.hidden=true},4000)}else net.hidden=true;
+  const st=$('installState');const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  st.textContent=standalone?'Installed: you are using the app version.':swOK?'This copy is saved for offline use on this device. Add it to your home screen to open it like an app.':'Offline saving isn\'t available where this page is hosted now (for example inside Claude). Keep the tab open, or install the self-hosted version.'}
+addEventListener('online',netState);addEventListener('offline',netState);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('installBtn').hidden=true});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{swOK=true;netState()}).catch(()=>{swOK=false;netState()})}
+
+/* ---------- init ---------- */
+setMode(store.get('arirang',false));
+renderRoute();renderPins();gtShow(store.get('gtab','gt-route'));
+renderOpts();renderSeat();renderList();renderSq();renderSw();prev();motionPref();renderPP();greet();
+setNight(night);netState();if(!storeOK)$('storeWarn').hidden=false;
+show(location.hash.slice(1)||'home');
+}
+</script>
+<script>
+/* Vercel Speed Insights + Web Analytics: anonymous, cookie-free. Loaded only on the Vercel-hosted site,
+   never inside Claude or on localhost, so nothing breaks where the /_vercel routes don't exist. */
+(function(){
+  try{
+    var h=location.hostname;
+    if(location.protocol!=='https:'||/(^|\.)claude\.(ai|site)$|claudeusercontent|localhost|127\.0\.0\.1/.test(h))return;
+    window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
+    window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+    var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    window.vaq=window.vaq||[];window.vaq.push(['beforeSend',function(e){if(standalone&&e&&e.url){try{var u=new URL(e.url);u.searchParams.set('src','app');e.url=u.toString()}catch(x){}}return e}]);
+    ['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(src){var t=document.createElement('script');t.defer=true;t.src=src;document.body.appendChild(t)});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

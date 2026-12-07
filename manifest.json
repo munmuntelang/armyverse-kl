@@ -1,0 +1,37 @@
+{
+  "name": "ARMYVERSE – KL Concert Edition",
+  "short_name": "ARMYVERSE",
+  "description": "Unofficial fan-made companion for BTS WORLD TOUR ARIRANG in Kuala Lumpur, 12 and 13 December 2026.",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f2",
+  "theme_color": "#3b1470",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "travel",
+    "music",
+    "entertainment"
+  ]
+}
